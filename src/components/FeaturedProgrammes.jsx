@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowRight, ArrowUpRight, CalendarDays, Clock, GraduationCap, Info, Wallet, Receipt, CircleAlert } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BookOpen, MapPin, Plane, Search, CalendarDays, Clock, GraduationCap, Info, Wallet, Receipt, CircleAlert } from 'lucide-react'
 import { FIELDS, APPLYING_FROM, RESTRICTED_NOTE, programmes as ALL, isClosedFor, eligibilityHref } from '../programmes'
 import { useApplyingFrom } from '../applyingFrom'
-import { Reveal, SplitText } from './fx'
+import { Reveal, SplitText, Magnetic } from './fx'
 import { scrollToId } from '../scroll'
 
 const ease = [0.22, 1, 0.36, 1]
@@ -71,10 +71,78 @@ function ProgrammeCard({ p, from, showCountry, onExplore }) {
   )
 }
 
+// "?field=Health" in the link (from the home programme finder) opens the list on that subject.
+function initialField() {
+  if (typeof window === 'undefined') return 'All'
+  const f = new URLSearchParams(window.location.search).get('field')
+  return FIELDS.includes(f) ? f : 'All'
+}
+
+/* Home page: a short finder that sends the student to the matching programme list
+   on the UK or Canada page, with their subject and country applied. */
+export function ProgrammeFinder({ id = 'featured-programmes', eyebrow, title, intro }) {
+  const [from, setFrom] = useApplyingFrom()
+  const submit = (e) => {
+    e.preventDefault()
+    const f = Object.fromEntries(new FormData(e.currentTarget).entries())
+    if (f.from) setFrom(f.from)
+    const q = new URLSearchParams()
+    if (f.field) q.set('field', f.field)
+    if (f.from) q.set('from', f.from)
+    const qs = q.toString()
+    window.location.href = `/destinations/${f.country}${qs ? `?${qs}` : ''}#programmes`
+  }
+  return (
+    <section id={id} className="section programme-finder">
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">{eyebrow}</p>
+            <SplitText className="display" text={title} />
+          </div>
+          <Reveal as="p" className="lede" delay={0.1}>{intro}</Reveal>
+        </div>
+        <Reveal>
+          <form className="finder pf-form" onSubmit={submit}>
+            <label>
+              <BookOpen size={16} />
+              <span className="sr">Subject</span>
+              <select name="field" defaultValue="">
+                <option value="">Any subject</option>
+                {FIELDS.map((f) => <option key={f}>{f}</option>)}
+              </select>
+            </label>
+            <label>
+              <MapPin size={16} />
+              <span className="sr">Destination</span>
+              <select name="country" defaultValue="" required>
+                <option value="" disabled>Where do you want to study?</option>
+                <option value="uk">United Kingdom</option>
+                <option value="canada">Canada</option>
+              </select>
+            </label>
+            <label>
+              <Plane size={16} />
+              <span className="sr">Country you are applying from</span>
+              <select name="from" key={from} defaultValue={from}>
+                <option value="" disabled>Which country are you applying from?</option>
+                {APPLYING_FROM.map((c) => <option key={c}>{c}</option>)}
+              </select>
+            </label>
+            <Magnetic>
+              <button type="submit" className="finder-go" aria-label="Show matching programmes"><Search size={18} /></button>
+            </Magnetic>
+          </form>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
 /* Featured master's programmes with Health / Business / Engineering filters and an
    "applying from" switch that shows which programmes are open to the student. */
 export default function FeaturedProgrammes({ country, id = 'programmes', eyebrow, title, intro, className = '' }) {
-  const [field, setField] = useState('All')
+  const [field, setField] = useState(initialField)
   const [from, setFrom] = useApplyingFrom()
   const base = country ? ALL.filter((p) => p.country === country) : ALL
   const list = base
