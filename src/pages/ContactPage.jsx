@@ -17,7 +17,7 @@ const QUALIFICATIONS = ['Secondary school certificate (e.g. WASSCE, NECO)', 'Dip
 const INTAKES = ['January', 'February', 'May', 'September', 'Other / not sure yet']
 const METHODS = ['In person (Ikeja office, by appointment)', 'Phone call', 'WhatsApp', 'Video call', 'Email']
 
-// Choices carried over from a programme card or the home finder (?university=&course=&intake=&from=&destination=&service=).
+// Choices carried over from a programme card or the home programme finder (?university=&course=&intake=&from=&destination=&service=).
 function readPrefill() {
   if (typeof window === 'undefined') return {}
   const q = new URLSearchParams(window.location.search)

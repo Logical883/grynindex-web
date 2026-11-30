@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { APPLYING_FROM } from './programmes'
 
-// The country a student is applying from (Nigeria / Ghana). Chosen in the home finder or on a
+// The country a student is applying from (Nigeria / Ghana). Chosen in the home programme finder or on a
 // programme list, remembered in this browser, and shared by every list on the page.
 const KEY = 'gi-applying-from'
 const EVENT = 'gi-applying-from'
