@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
-import { ArrowRight, ChevronLeft, ChevronRight, MapPin, GraduationCap, Search } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin, GraduationCap, Search, Plane } from 'lucide-react'
 import { services, destinations, sec } from '../data'
 import { Magnetic } from './fx'
+import { APPLYING_FROM, hasProgrammes } from '../programmes'
+import { useApplyingFrom } from '../applyingFrom'
 
 const ease = [0.22, 1, 0.36, 1]
 const BIG = ['International', 'Student', 'Recruitment']
@@ -119,28 +121,53 @@ export default function Hero() {
   )
 }
 
+// Sends the student to the destination's featured programmes (with their country applied),
+// or to the consultation form with their choices filled in.
 function Finder() {
+  const [from, setFrom] = useApplyingFrom()
+  const submit = (e) => {
+    e.preventDefault()
+    const f = Object.fromEntries(new FormData(e.currentTarget).entries())
+    const d = destinations.find((x) => x.name === f.destination)
+    const slug = d?.href.split('/').pop()
+    if (f.from) setFrom(f.from)
+    if (slug && hasProgrammes(slug)) {
+      window.location.href = `${d.href}${f.from ? `?from=${encodeURIComponent(f.from)}` : ''}#programmes`
+      return
+    }
+    const q = new URLSearchParams()
+    if (d) q.set('destination', d.name)
+    if (f.from) q.set('from', f.from)
+    if (f.service) q.set('service', f.service)
+    const qs = q.toString()
+    window.location.href = `/contact${qs ? `?${qs}` : ''}#consultation`
+  }
   return (
-    <motion.form id="finder" className="finder" onSubmit={(e) => { e.preventDefault(); window.location.href = '/contact' }}
+    <motion.form id="finder" className="finder" onSubmit={submit}
       initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease }}>
       <label>
         <MapPin size={16} />
         <span className="sr">Destination</span>
-        <select defaultValue="">
+        <select name="destination" defaultValue="">
           <option value="" disabled>Where do you want to study?</option>
           {destinations.map((d) => <option key={d.code}>{d.name}</option>)}
         </select>
       </label>
       <label>
-        <GraduationCap size={16} />
-        <span className="sr">Service</span>
-        <select defaultValue="">
-          <option value="" disabled>What do you need help with?</option>
-          {services.map((s) => <option key={s.title}>{s.title}</option>)}
+        <Plane size={16} />
+        <span className="sr">Country you are applying from</span>
+        <select name="from" key={from} defaultValue={from}>
+          <option value="" disabled>Which country are you applying from?</option>
+          {APPLYING_FROM.map((c) => <option key={c}>{c}</option>)}
         </select>
       </label>
       <label>
-        <span className="finder-text">Free counselling, in person or virtual</span>
+        <GraduationCap size={16} />
+        <span className="sr">Service</span>
+        <select name="service" defaultValue="">
+          <option value="" disabled>What do you need help with?</option>
+          {services.map((s) => <option key={s.title}>{s.title}</option>)}
+        </select>
       </label>
       <Magnetic>
         <button type="submit" className="finder-go" aria-label="Start your journey"><Search size={18} /></button>

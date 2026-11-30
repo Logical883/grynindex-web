@@ -3,6 +3,7 @@ import Lenis from 'lenis'
 import { useScroll } from 'motion/react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
+import FeaturedProgrammes from './components/FeaturedProgrammes'
 import { Stats, Services, Process, Destinations, Why, Events, Testimonial, CTA } from './components/Sections'
 import Footer from './components/Footer'
 import NotReady from './components/NotReady'
@@ -20,6 +21,13 @@ function Home() {
   return (
     <>
       <Hero />
+      <FeaturedProgrammes
+        id="featured-programmes"
+        className="home-programmes"
+        eyebrow="UK and Canada"
+        title="Explore Featured Programmes"
+        intro="Explore selected master’s programmes in the UK and Canada. Compare entry requirements, tuition fees and intakes, then check which options are available to you through Gryn Index."
+      />
       <Stats />
       <Services />
       <Process />

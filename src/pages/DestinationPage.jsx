@@ -9,6 +9,8 @@ import { Reveal, SplitText, Magnetic } from '../components/fx'
 import { CTA } from '../components/Sections'
 import { scrollToId } from '../scroll'
 import { partnerSchools } from '../partnerSchools'
+import FeaturedProgrammes from '../components/FeaturedProgrammes'
+import { hasProgrammes } from '../programmes'
 
 const ease = [0.22, 1, 0.36, 1]
 const PREVIEW = 18 // schools shown before "Show all"
@@ -428,6 +430,14 @@ export default function DestinationPage({ destination: d }) {
       <DestHero d={d} />
       {d.facts.length > 0 && <Facts d={d} />}
       <Countries d={d} />
+      {hasProgrammes(d.slug) && (
+        <FeaturedProgrammes
+          country={d.slug}
+          eyebrow="Featured master’s programmes"
+          title={`Featured Master’s Programmes in ${place(d)}`}
+          intro="Compare entry requirements, tuition fees and intakes for selected courses, then check whether you are eligible to apply through Gryn Index."
+        />
+      )}
       <Partners d={d} />
       <HowWeHelp d={d} />
       <OtherDestinations d={d} />

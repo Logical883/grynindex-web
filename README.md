@@ -73,6 +73,8 @@ Content notes for the client:
 
 - Set `VITE_ENQUIRY_ENDPOINT` to the CRM / enquiry system's form endpoint. Until then the contact form says online booking is not connected (no false confirmation).
 - Management to approve: company statistics (900+, 2,000+, 100%, 10 offices, 11 destinations), accreditation wording (British Council-trained counsellors, ICEF Agency Status, ABCC designation), contact details and the full legal policies (their routes show placeholders).
+- Offices (brief of 30 Nov 2026): the homepage says *10 offices*, but only the Ikeja office has an address. The contact page uses the Ikeja-by-appointment wording. If other offices take appointments, send their addresses and booking details so a *Find an Office* section can list them.
+- Featured programmes (`src/programmes.js`): fees, deposits, intakes and deadlines are the figures from the brief (2026/27). Re-check them against each official course page before each intake. Country availability lives in `closedFor` (Teesside and Hertfordshire: closed for Ghana).
 - Add other confirmed office addresses, phone/WhatsApp numbers, email and opening hours to `src/legal.js` / the contact page.
 - Confirm the testimonial is authorised for publication.
 - About Us: approve "over 300 successful student travels in the past year" and "eleven destinations"; approve team contact details (team cards show company emails only; phone numbers, sjsasona@gmail.com and the Loughborough University address are held back).
