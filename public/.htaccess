@@ -11,6 +11,10 @@ DirectoryIndex index.html
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Use the address without www.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
   # Existing files and folders (assets, images, api/enquiry.php) are served as they are.
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
@@ -23,6 +27,11 @@ DirectoryIndex index.html
 </IfModule>
 
 ErrorDocument 404 /404.html
+
+# Never serve the enquiry settings or sample files directly.
+<FilesMatch "^(config\.php|config\.sample\.php|.*\.jsonl)$">
+  Require all denied
+</FilesMatch>
 
 # Long-lived caching for hashed build files and images.
 <IfModule mod_expires.c>

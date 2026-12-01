@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "package:cpanel": "sh scripts/package-cpanel.sh"
   },
   "dependencies": {
     "lenis": "^1.3.28",

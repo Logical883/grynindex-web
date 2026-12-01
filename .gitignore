@@ -25,3 +25,6 @@ dist-ssr
 
 # Raw photo drops (optimised copies live in public/images/photos)
 public/assets/
+
+# cPanel upload package (npm run package:cpanel)
+deploy/

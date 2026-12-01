@@ -8,13 +8,13 @@ return [
     'allowed_origins' => [
         'https://grynindexedu.com',
         'https://www.grynindexedu.com',
-        'http://localhost:5180',
     ],
 
-    // Who receives each type of enquiry. Several addresses are allowed.
+    // Who receives each type of enquiry. Several addresses are allowed; both forms
+    // currently go to the no-reply mailbox (check it in cPanel > Email Accounts > Check Email).
     'recipients' => [
-        'student'     => ['admission@grynindexedu.com'],
-        'institution' => ['info@grynindexedu.com'],
+        'student'     => ['no-reply@grynindexedu.com'],
+        'institution' => ['no-reply@grynindexedu.com'],
     ],
 
     // Sender shown on notification emails. Use a mailbox on this cPanel domain,
@@ -35,10 +35,10 @@ return [
     // SMTP (recommended). Leave 'host' empty to use PHP's built-in mail().
     // In cPanel: Email Accounts > Connect Devices shows these settings.
     'smtp' => [
-        'host'       => '',            // e.g. mail.grynindexedu.com
-        'port'       => 465,           // 465 = SSL, 587 = STARTTLS
-        'secure'     => 'ssl',         // 'ssl' or 'tls'
-        'username'   => '',            // e.g. no-reply@grynindexedu.com
-        'password'   => '',
+        'host'       => 'mail.grynindexedu.com', // see Connect Devices > Outgoing Server
+        'port'       => 465,                     // 465 = SSL, 587 = STARTTLS
+        'secure'     => 'ssl',                   // 'ssl' or 'tls'
+        'username'   => 'no-reply@grynindexedu.com',
+        'password'   => '',                      // the mailbox password: type it on the server only
     ],
 ];

@@ -37,22 +37,23 @@ npm run dev
 | `src/legal.js` | Legal links, disclaimer, privacy notices |
 | `src/components/fx.jsx` | Reveal, split text, magnetic, tilt, cursor |
 | `server/enquiry.php`, `server/config.sample.php` | cPanel (PHP) endpoint for both enquiry forms |
-| `public/.htaccess` | Apache rules if the built site itself is hosted on cPanel |
+| `public/.htaccess` | Apache rules for cPanel hosting (HTTPS, no www, page routes, 404) |
+| `scripts/package-cpanel.sh` | `npm run package:cpanel`: builds the upload zip for `public_html` |
 | `public/images/photos/` | Web-sized copies of the client's event photos. The raw drop in `public/assets/` is git-ignored (about 400 MB) |
 
-## Enquiry forms on cPanel
+## Deploying to cPanel (grynindexedu.com)
 
-Both forms (student and institutional) post JSON to `server/enquiry.php`. It checks required fields, the honeypot field and a per-visitor rate limit, emails the enquiry to the team for that form (Reply-To is the enquirer), sends the enquirer the brief's confirmation text, and appends a backup copy to a log file outside `public_html`.
+The site and the enquiry endpoint are both hosted on cPanel, in `public_html` of grynindexedu.com.
+Both forms email `no-reply@grynindexedu.com` (check it in cPanel > Email Accounts > Check Email).
 
-Setup:
-1. In cPanel, create a sending mailbox on the domain, e.g. `no-reply@grynindexedu.com` (*Email Accounts*).
-2. In *File Manager*, create `public_html/api/` and upload `server/enquiry.php` into it.
-3. Copy `server/config.sample.php` to `public_html/api/config.php` and fill in: allowed website addresses, recipients for student and institutional enquiries, the sending mailbox, and its SMTP settings (*Email Accounts > Connect Devices*). Use SMTP rather than PHP `mail()` for reliable delivery. `config.php` is not in git.
-4. Check PHP is 7.4 or newer (*MultiPHP Manager*).
-5. Set `VITE_ENQUIRY_ENDPOINT=https://<domain>/api/enquiry.php` where the site is built (Vercel environment variables, or a `.env.production` file before `npm run build` if hosting on cPanel), then rebuild.
-6. Send one test enquiry of each type and check the inboxes and `enquiries/enquiries.jsonl`.
+1. **Build the package:** `npm run package:cpanel`. This creates `deploy/grynindex-public_html.zip` (about 8 MB): the built site, `.htaccess`, `404.html`, `api/enquiry.php` and `api/config.sample.php`. `.env.production` sets the endpoint to `https://grynindexedu.com/api/enquiry.php` and allows search indexing.
+2. **Back up the current site first:** `public_html` holds the current live site. In File Manager, select everything in `public_html` and *Compress* it (or download a backup from *Backup*).
+3. **Clear and upload:** move the old files out of `public_html` (into a folder outside it, e.g. `old-site/`), upload the zip into `public_html` and *Extract* it. Turn on *Show Hidden Files* in File Manager settings to see `.htaccess`.
+4. **Create the settings file:** in `public_html/api/`, copy `config.sample.php` to `config.php`, edit it and type the `no-reply@grynindexedu.com` mailbox password in `smtp > password`. Check the SMTP host and port against *Email Accounts > no-reply > Connect Devices* (Outgoing Server, SSL/TLS settings). The password lives only on the server, never in git.
+5. **PHP version:** *MultiPHP Manager* > grynindexedu.com set to PHP 8.1 or newer.
+6. **Test:** open https://grynindexedu.com/contact, send one student and one institutional enquiry, and check that both notifications and the acknowledgements arrive. A copy of every enquiry is also kept in `/home/<cpanel-user>/enquiries/enquiries.jsonl` (outside `public_html`).
 
-If the site itself is hosted on cPanel: run `npm run build` and upload the contents of `dist/` (including the hidden `.htaccess` and `404.html`) to `public_html/`, keeping the `api/` folder.
+The endpoint checks required fields, the honeypot field and a limit of 5 delivered enquiries per visitor per 10 minutes, emails the team (Reply-To is the enquirer) and sends the enquirer the brief's confirmation text. `.htaccess` forces HTTPS, removes `www.`, sends unknown addresses to `404.html` with a 404 status and blocks direct access to `config.php`.
 
 ## Brand tokens
 
@@ -69,7 +70,7 @@ If the site itself is hosted on cPanel: run `npm run build` and upload the conte
 Built from the brief: hero, navigation, who we are, the two pathways, student services, the Gryn Index approach (8 steps), study destinations (UK, Canada, Australia, Europe), why Gryn Index, events (upcoming and past, with a page per past event), student experiences, institutional engagement, insights (planned articles marked "In preparation"), closing section, footer, About (who we are, vision and mission, values, leadership, regional presence), Compliance and Standards, institutional services landing page plus five service pages, separate student and institutional forms, per-page SEO tags.
 
 Waiting on Gryn Index (next phase):
-- **Enquiry forms**: connected through cPanel (see *Enquiry forms on cPanel* below). Needs the recipient addresses and a sending mailbox.
+- **Enquiry forms**: ready for cPanel (see *Deploying to cPanel*). Needs the no-reply mailbox password typed into `config.php` on the server.
 - **Offices**: verified address, phone, email and opening hours for the Ghana and Australia offices (only Ikeja is published) — `offices` in `src/content.js`.
 - **Leadership**: approved biographies and official positions; the page shows the existing team list.
 - **Events**: dates, participating institutions and registration details for each past event (titles describe the photos: Lagos and Abuja information sessions, Abuja alumni evening, Covenant University fair; please confirm). Photos show Loughborough University branding; confirm this may be shown. No upcoming events are listed.
