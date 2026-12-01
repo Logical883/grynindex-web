@@ -5,26 +5,12 @@ import { legalLinks, legalIntros } from '../legal'
 
 const ease = [0.22, 1, 0.36, 1]
 
-const titles = {
-  about: 'About Us',
-  accommodation: 'Accommodation',
-  contact: 'Contact',
-  destinations: 'Study Destinations',
-  ...Object.fromEntries(legalLinks.map((l) => [l.href.slice(1), l.title])),
-}
+const titles = Object.fromEntries(legalLinks.map((l) => [l.href, l.title]))
 
-function pageName(path) {
-  const parts = path.split('/').filter(Boolean)
-  if (parts[0] === 'destinations' && parts[1]) {
-    return parts[1].split('-').map((w) => (w.length <= 3 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1))).join(' ')
-  }
-  return titles[parts[0]] || 'This page'
-}
-
-/* Placeholder for every route other than the home page. */
+/* Placeholder for a policy page whose full text is still being approved. */
 export default function NotReady({ path }) {
-  const name = pageName(path)
-  const intro = legalIntros[path.split('/').filter(Boolean)[0]]
+  const name = titles[path]
+  const intro = legalIntros[path.slice(1)]
   return (
     <section className="not-ready-wrap">
       <div className="not-ready violet-panel" data-dark>
@@ -50,7 +36,7 @@ export default function NotReady({ path }) {
           </motion.div>
         ) : (
           <motion.p className="lede light" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.8, ease }}>
-            We are still building this page. In the meantime, everything you need is on the home page.
+            The full policy is being finalised and will be published here once approved.
           </motion.p>
         )}
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65, duration: 0.8, ease }}>

@@ -12,6 +12,9 @@ export const legalLinks = [
   { title: 'Student Safeguarding Policy', href: '/student-safeguarding-policy' },
 ]
 
+// Policy pages that are linked but still waiting for approved text show a placeholder.
+export const pendingPaths = legalLinks.map((l) => l.href)
+
 export const generalDisclaimer = [
   'Gryn Index provides international education counselling, university application support, student recruitment and institutional engagement services.',
   'Admission decisions, scholarship awards, visa approvals and immigration permissions are determined by the relevant educational institutions and government authorities.',

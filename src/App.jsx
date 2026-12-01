@@ -9,6 +9,8 @@ import {
 } from './components/Sections'
 import Footer from './components/Footer'
 import NotReady from './components/NotReady'
+import { pendingPaths } from './legal'
+import NotFound from './components/NotFound'
 import StudentsPage from './pages/StudentsPage'
 import InstitutionsPage, { InstitutionServicePage } from './pages/InstitutionsPage'
 import ContactPage from './pages/ContactPage'
@@ -47,7 +49,7 @@ function Home() {
   )
 }
 
-// Built pages; every other route shows the "Not yet developed" placeholder.
+// Built pages. Policy pages awaiting approval show a placeholder; any other address is a 404.
 const pages = {
   '/': Home,
   '/students': StudentsPage,
@@ -69,7 +71,9 @@ function route() {
   const event = first === 'events' && pastEvents.find((e) => e.slug === second)
   if (event) return <EventPage event={event} />
   const Page = pages[path]
-  return Page ? <Page /> : <NotReady path={path} />
+  if (Page) return <Page />
+  if (pendingPaths.includes(path)) return <NotReady path={path} />
+  return <NotFound />
 }
 
 export default function App() {

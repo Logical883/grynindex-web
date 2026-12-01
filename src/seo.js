@@ -2,6 +2,7 @@
 // The site is a single-page app, so these are set in the browser when a page loads.
 import { institutionBySlug, pastEvents } from './content'
 import { destinationBySlug } from './destinationsData'
+import { legalLinks } from './legal'
 
 const HOME = {
   title: 'Gryn Index | International Student Recruitment & Education Management',
@@ -34,7 +35,9 @@ export function seoFor(path) {
     const d = destinationBySlug[second]
     return { title: `Study in ${d.name} | Gryn Index`, description: `Education system, admission requirements, costs and student visa considerations for studying in ${d.name}.` }
   }
-  return { title: 'Gryn Index', description: HOME.description }
+  const policy = legalLinks.find((l) => l.href === path)
+  if (policy) return { title: `${policy.title} | Gryn Index`, description: HOME.description }
+  return { title: 'Page not found | Gryn Index', description: HOME.description, notFound: true }
 }
 
 function setMeta(attr, key, content) {
@@ -44,7 +47,7 @@ function setMeta(attr, key, content) {
 }
 
 export function applySeo(path) {
-  const { title, description } = seoFor(path)
+  const { title, description, notFound } = seoFor(path)
   const url = `${window.location.origin}${path === '/' ? '/' : path}`
   document.title = title
   setMeta('name', 'description', description)
@@ -56,7 +59,7 @@ export function applySeo(path) {
   setMeta('property', 'og:image', `${window.location.origin}/images/photos/team-banner.webp`)
   setMeta('name', 'twitter:card', 'summary_large_image')
   // Staging and preview builds stay out of search results unless indexing is switched on.
-  setMeta('name', 'robots', import.meta.env.VITE_ALLOW_INDEXING === 'true' ? 'index, follow' : 'noindex, nofollow')
+  setMeta('name', 'robots', import.meta.env.VITE_ALLOW_INDEXING === 'true' && !notFound ? 'index, follow' : 'noindex, nofollow')
   let link = document.head.querySelector('link[rel="canonical"]')
   if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link) }
   link.href = url

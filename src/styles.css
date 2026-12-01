@@ -1702,3 +1702,8 @@ a.ss-card:hover .tile-icon { background: var(--purple); }
   .footer-top { grid-template-columns: 1fr; }
   .why-v2 .why-points { grid-template-columns: 1fr; }
 }
+
+/* 404 */
+.not-found-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.not-found-links a { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(242, 239, 236, 0.3); color: var(--cream); font-size: 14px; font-weight: 500; transition: background 0.3s, color 0.3s; }
+.not-found-links a:hover { background: var(--cream); color: var(--ink); }
