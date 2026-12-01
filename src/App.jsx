@@ -5,7 +5,7 @@ import Nav from './components/Nav'
 import Hero from './components/Hero'
 import { ProgrammeFinder } from './components/FeaturedProgrammes'
 import {
-  Intro, Pathways, StudentServices, Process, Destinations, Why, Events, Testimonials, Engagement, Insights, CTA,
+  Intro, Stats, Pathways, StudentServices, Process, Destinations, Why, Events, Testimonials, Engagement, Insights, CTA,
 } from './components/Sections'
 import Footer from './components/Footer'
 import NotReady from './components/NotReady'
@@ -31,6 +31,7 @@ function Home() {
       <Hero />
       <Intro />
       <Pathways />
+      <Stats />
       <StudentServices />
       <Process />
       <Destinations />

@@ -201,8 +201,25 @@ export const destinationsSection = {
       text: 'Explore a diverse education system offering academic, vocational and research opportunities across a multicultural learning environment.' },
     { code: 'EU', name: 'Europe', href: '/destinations/europe', image: '/images/European-Union-Flag.jpg', cta: 'Explore Europe',
       text: 'Discover a broad range of education opportunities across European countries, including internationally focused programmes and different tuition and living cost structures.' },
+    { code: 'US', name: 'United States', href: '/destinations/usa', image: '/images/US-Flag-Balloon.jpg', cta: 'Explore the United States',
+      text: 'A leading global destination for international education, with a diverse range of universities, colleges, research institutions and professional programmes.' },
+    { code: 'IE', name: 'Ireland', href: '/destinations/ireland', image: '/images/ireland-flag.jpeg', cta: 'Explore Ireland',
+      text: 'An English-speaking European Union member state offering internationally recognised education, innovative research opportunities and a growing international student community.' },
+    { code: 'NZ', name: 'New Zealand', href: '/destinations/new-zealand', image: '/images/new-zealand.webp', cta: 'Explore New Zealand',
+      text: 'Internationally respected education, innovative learning environments and opportunities for academic and professional development.' },
+    { code: 'CN', name: 'China', href: '/destinations/china', image: '/images/china-flag.svg', cta: 'Explore China',
+      text: 'Study in China through our admission pathway partners.' },
   ],
 }
+
+// Company figures shown on the home page.
+export const stats = [
+  { value: 900, suffix: '+', label: 'Happy students' },
+  { value: 2000, suffix: '+', label: 'Offers to top universities' },
+  { value: 100, suffix: '%', label: 'In-person & virtual support' },
+  { value: 10, suffix: '', label: 'Offices' },
+  { value: 11, suffix: '', label: 'Destinations' },
+]
 
 export const why = {
   label: 'Why Gryn Index',
@@ -331,6 +348,7 @@ export const aboutContent = {
     'Our work brings these elements together through education counselling, recruitment management, institutional engagement and student support.',
     'With operations across Nigeria, Ghana and Australia, Gryn Index combines regional understanding with an international outlook.',
     'As the international education landscape evolves, we are committed to strengthening our processes, developing our people and adopting appropriate technology to improve the quality and effectiveness of our services.',
+    'Our commitment to our processes has yielded credible results, with over 300 successful student travels in the past year.',
   ],
   vision: 'To become a trusted international education management partner, connecting African talent with global opportunities and enabling sustainable institutional engagement across Africa.',
   mission: 'To deliver responsible, accessible, quality-led international education services through informed student guidance, institutional collaboration, regional expertise, and continuous innovation.',
@@ -379,7 +397,9 @@ export { generalDisclaimer as disclaimer } from './legal'
 
 // Main navigation (desktop dropdowns, mobile drawer and footer columns share it).
 export const navGroups = [
-  { label: 'For Students', href: '/students', links: [
+  { label: 'For Students', href: '/students',
+    extra: { title: 'Destinations', links: destinationsSection.items.map((d) => ({ label: d.name, href: d.href, code: d.code })) },
+    links: [
     { label: 'Study Destinations', href: '/destinations' },
     { label: 'Education Counselling', href: '/students#education-counselling' },
     { label: 'Admissions Support', href: '/students#admissions-support' },

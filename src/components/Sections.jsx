@@ -4,9 +4,9 @@ import { ArrowRight, ArrowUpRight, CalendarDays, Info, MapPin, Quote } from 'luc
 import { img } from '../data'
 import {
   intro, pathways, studentServices, approach, destinationsSection, why, eventsSection, pastEvents,
-  testimonials, testimonialsSection, engagement, insights, closing, PRESENCE,
+  testimonials, testimonialsSection, engagement, insights, closing, PRESENCE, stats,
 } from '../content'
-import { Reveal, SplitText, Magnetic, Tilt } from './fx'
+import { Reveal, SplitText, Magnetic, Tilt, Counter } from './fx'
 
 const ease = [0.22, 1, 0.36, 1]
 
@@ -32,6 +32,22 @@ export function Intro() {
           <span><strong>{PRESENCE.join(' | ')}</strong><small>Regional presence</small></span>
         </span>
       </Reveal>
+    </section>
+  )
+}
+
+/* ---------- Company figures ---------- */
+export function Stats() {
+  return (
+    <section className="stats container">
+      <div className="stats-grid">
+        {stats.map((s, i) => (
+          <Reveal key={s.label} delay={i * 0.08} className="stat">
+            <strong><Counter value={s.value} suffix={s.suffix} /></strong>
+            <span>{s.label}</span>
+          </Reveal>
+        ))}
+      </div>
     </section>
   )
 }

@@ -59,11 +59,11 @@ Waiting on Gryn Index (next phase):
 - **Events**: dates, participating institutions and registration details for each past event (titles describe the photos: Lagos and Abuja information sessions, Abuja alumni evening, Covenant University fair; please confirm). Photos show Loughborough University branding; confirm this may be shown. No upcoming events are listed.
 - **Testimonials**: Oluwabunmi Ogunnubi's destination, institution, programme and photo, with permission; confirm Kelechi Ndudi Okoro's is still approved.
 - **Insights**: the six articles (author, date, sources) and a content management system for staff.
-- **Destination pages**: restructure to the brief's list (education system, qualification levels, admission requirements, fees and living costs, scholarships, visa considerations, timelines, FAQs, last-reviewed date) with verified figures. USA, Ireland, New Zealand and China pages still exist but are no longer linked from the home page or menus; confirm which destinations have active counselling capacity.
+- **Destination pages**: restructure to the brief's list (education system, qualification levels, admission requirements, fees and living costs, scholarships, visa considerations, timelines, FAQs, last-reviewed date) with verified figures.
 - **Legal**: the full approved policies (routes still show placeholders).
 - **Technical**: analytics and consent, production domain, sitemap and robots.txt, CMS, and making content visible if scroll animations fail.
 
-Removed from the home page because the brief rules out unapproved claims: the statistics row (900+, 2,000+, 10 offices, 11 destinations) and the About page's "300 successful student travels".
+Kept at the client's request (the brief asks for management approval of figures): the home statistics row (900+, 2,000+, 100%, 10 offices, 11 destinations) and the About page's "over 300 successful student travels". All eight destinations stay in the menus and on the home page; the student form keeps the consultation method field.
 
 Design rules: violet and black are the only gradient pair; green, coral and pink are never blended together; buttons have no shadows.
 

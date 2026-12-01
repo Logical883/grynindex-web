@@ -11,7 +11,7 @@ const GROUPS = [
   { label: 'Home', href: sec('top'), match: '/' },
   ...navGroups.map((g) => ({
     label: g.label, href: g.href, match: g.href,
-    sub: { title: g.label, all: `${g.label} overview`, links: g.links },
+    sub: { title: g.label, all: `${g.label} overview`, links: g.links, extra: g.extra },
   })),
 ]
 
@@ -80,12 +80,22 @@ export default function MobileMenu({ open, onClose }) {
                             transition={{ duration: 0.35, ease }}
                           >
                             <div className="m-subgroup">
-                                                            <ul>
+                              <ul>
                                 <li><a href={g.href} onClick={onClose}>{g.sub.all}</a></li>
                                 {g.sub.links.map((l) => (
                                   <li key={l.href}><a href={l.href} onClick={onClose}>{l.label}</a></li>
                                 ))}
                               </ul>
+                              {g.sub.extra && (
+                                <>
+                                  <p className="m-subtitle">{g.sub.extra.title}</p>
+                                  <ul>
+                                    {g.sub.extra.links.map((l) => (
+                                      <li key={l.href}><a href={l.href} onClick={onClose}>{l.label}</a></li>
+                                    ))}
+                                  </ul>
+                                </>
+                              )}
                             </div>
                           </motion.div>
                         )}

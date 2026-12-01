@@ -1707,3 +1707,22 @@ a.ss-card:hover .tile-icon { background: var(--purple); }
 .not-found-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .not-found-links a { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(242, 239, 236, 0.3); color: var(--cream); font-size: 14px; font-weight: 500; transition: background 0.3s, color 0.3s; }
 .not-found-links a:hover { background: var(--cream); color: var(--ink); }
+
+/* Destinations inside the For Students menu */
+.mega-extra-title { margin: 22px 0 6px; }
+.mega-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 12px; }
+.mega-chips .mega-dest { font-size: 14px; padding: 7px 0; }
+.m-subgroup .m-subtitle { margin-top: 16px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--violet-l); font-weight: 600; }
+
+/* Eight destination cards: a swipeable row on phones */
+@media (max-width: 600px) {
+  .dest-grid {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 calc(var(--gutter) * -1); padding: 4px var(--gutter) 16px; scroll-padding-left: var(--gutter);
+  }
+  .dest-grid::-webkit-scrollbar { display: none; }
+  .dest-grid > * { flex: 0 0 80%; min-width: 0; scroll-snap-align: start; }
+}
+
+/* Keep the closing panel clear of a full-width dark section above it */
+.process + .cta-wrap, .engage + .cta-wrap { padding-top: clamp(56px, 7vw, 110px); }

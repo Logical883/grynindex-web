@@ -22,6 +22,7 @@ const ENDPOINTS = {
 
 const QUALIFICATIONS = ['Secondary school certificate (e.g. WASSCE, NECO)', 'Diploma / OND', 'HND', "Bachelor's degree", "Master's degree", 'Doctorate', 'Other']
 const LEVELS = ['Foundation or pathway programme', 'Undergraduate (bachelor’s)', 'Postgraduate taught (master’s)', 'Postgraduate research (PhD)', 'Diploma or vocational', 'Not sure yet']
+const METHODS = ['In person (Ikeja office, by appointment)', 'Phone call', 'WhatsApp', 'Video call', 'Email']
 const INTAKES = ['January', 'February', 'April / May', 'September', 'Not sure yet']
 const DESTINATIONS = [...destinationsSection.items.map((d) => d.name), 'Another destination', 'Not sure yet']
 const INST_SERVICES = [
@@ -187,7 +188,8 @@ function StudentForm() {
           <input name="course" key={prefill.course} required defaultValue={programme ? `${prefill.course}, ${prefill.university}` : ''} />
         </Field>
         <Field label="Intended intake" required><Select name="intake" options={INTAKES} /></Field>
-        <Field label="Indicative education budget" required wide><input name="budget" required placeholder="e.g. £15,000 per year for tuition" /></Field>
+        <Field label="Indicative education budget" required><input name="budget" required placeholder="e.g. £15,000 per year for tuition" /></Field>
+        <Field label="Preferred consultation method" required><Select name="method" options={METHODS} /></Field>
         <Field label="Additional information" wide><textarea name="message" rows={4} /></Field>
       </div>
       <Honeypot />
