@@ -28,8 +28,8 @@ DirectoryIndex index.html
 
 ErrorDocument 404 /404.html
 
-# Never serve the enquiry settings or sample files directly.
-<FilesMatch "^(config\.php|config\.sample\.php|.*\.jsonl)$">
+# Never serve the enquiry settings, sample files or the deploy tool's file list.
+<FilesMatch "^(config\.php|config\.sample\.php|.*\.jsonl|\.ftp-deploy-sync-state\.json)$">
   Require all denied
 </FilesMatch>
 

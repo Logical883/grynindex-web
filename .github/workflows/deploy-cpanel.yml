@@ -1,0 +1,65 @@
+# Builds the site on every push to master and uploads it to cPanel (public_html of
+# grynindexedu.com) over FTPS. Only changed files are uploaded. The server's
+# api/config.php (mailbox password) is never uploaded, overwritten or deleted.
+#
+# One-time setup: add these repository secrets in GitHub
+# (Settings > Secrets and variables > Actions > New repository secret):
+#   FTP_SERVER    e.g. ftp.grynindexedu.com
+#   FTP_USERNAME  the cPanel FTP account (see README, "Automatic deployment")
+#   FTP_PASSWORD  that FTP account's password
+name: Deploy to cPanel
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch: # "Run workflow" button for a manual deploy
+
+concurrency:
+  group: deploy-cpanel
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      # .env.production sets the enquiry endpoint and allows search indexing.
+      - name: Build
+        run: npm run build
+
+      - name: Add the enquiry endpoint
+        run: |
+          mkdir -p dist/api
+          cp server/enquiry.php server/config.sample.php dist/api/
+
+      - name: Upload to cPanel
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          # The FTP account opens straight into public_html (see README).
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/.DS_Store
+            api/config.php

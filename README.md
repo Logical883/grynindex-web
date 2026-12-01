@@ -55,6 +55,18 @@ Both forms email `no-reply@grynindexedu.com` (check it in cPanel > Email Account
 
 The endpoint checks required fields, the honeypot field and a limit of 5 delivered enquiries per visitor per 10 minutes, emails the team (Reply-To is the enquirer) and sends the enquirer the brief's confirmation text. `.htaccess` forces HTTPS, removes `www.`, sends unknown addresses to `404.html` with a 404 status and blocks direct access to `config.php`.
 
+## Automatic deployment (GitHub Actions)
+
+Every push to `master` builds the site and uploads it to `public_html` over FTPS (`.github/workflows/deploy-cpanel.yml`). Only changed files are sent. `api/config.php` on the server is never uploaded, overwritten or deleted. A failed lint or build stops the deploy, so the live site is left as it was. You can also run it by hand from GitHub: *Actions > Deploy to cPanel > Run workflow*.
+
+One-time setup:
+1. **FTP account:** cPanel > *FTP Accounts* > create e.g. `deploy@grynindexedu.com` with a strong password, and set its *Directory* to `public_html` (remove the suggested `public_html/deploy` ending so it opens straight into `public_html`).
+2. **Server name:** the same page, *Configure FTP Client*, shows the FTP server (usually `ftp.grynindexedu.com`, port 21, explicit FTPS).
+3. **GitHub secrets:** in the repository, *Settings > Secrets and variables > Actions > New repository secret*, add `FTP_SERVER`, `FTP_USERNAME` (the full `deploy@grynindexedu.com`) and `FTP_PASSWORD`.
+4. Push to `master` and watch the run under *Actions*.
+
+The first run uploads every file; later runs only send changes. The manual zip (`npm run package:cpanel`) still works as a fallback.
+
 ## Brand tokens
 
 | Token | Hex |
