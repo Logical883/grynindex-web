@@ -6,7 +6,6 @@ import { legalLinks, legalIntros } from '../legal'
 const ease = [0.22, 1, 0.36, 1]
 
 const titles = {
-  services: 'Our Services',
   about: 'About Us',
   accommodation: 'Accommodation',
   contact: 'Contact',
