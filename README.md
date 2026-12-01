@@ -27,7 +27,7 @@ npm run dev
 | `src/components/Hero.jsx` | Hero: headline, subheadline, two calls to action, service-label photo card, presence indicator |
 | `src/components/Sections.jsx` | Home sections, also reused by inner pages |
 | `src/components/PageHero.jsx`, `Offices.jsx` | Shared inner-page header and regional office cards |
-| `src/pages/StudentsPage.jsx` | `/students` (also `/services`): six student services with detail lists from `src/servicesData.js` |
+| `src/pages/StudentsPage.jsx` | `/students`: six student services with detail lists from `src/servicesData.js` |
 | `src/pages/InstitutionsPage.jsx` | `/institutions` landing page and `/institutions/<slug>` service pages |
 | `src/pages/InfoPages.jsx` | `/events`, `/events/<slug>`, `/insights`, `/compliance`, `/destinations` |
 | `src/pages/ContactPage.jsx` | `/contact` and `/partner-with-us`: separate student and institutional enquiry forms |

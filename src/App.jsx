@@ -51,7 +51,6 @@ function Home() {
 const pages = {
   '/': Home,
   '/students': StudentsPage,
-  '/services': StudentsPage, // old address
   '/institutions': InstitutionsPage,
   '/contact': ContactPage,
   '/partner-with-us': ContactPage,

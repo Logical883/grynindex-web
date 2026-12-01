@@ -25,7 +25,6 @@ const pages = {
 export function seoFor(path) {
   if (pages[path]) return pages[path]
   const [, first, second] = path.split('/')
-  if (first === 'services') return pages['/students']
   if (first === 'institutions' && institutionBySlug[second]?.seo) return institutionBySlug[second].seo
   if (first === 'events') {
     const e = pastEvents.find((x) => x.slug === second)
