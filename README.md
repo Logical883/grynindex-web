@@ -20,25 +20,23 @@ npm run dev
 
 | Path | What |
 | --- | --- |
-| `src/data.js` | All site copy, links and image references, taken from the live home page |
-| `src/components/Nav.jsx` | Floating nav with mega menus (Services, Study Locations) and a full-screen mobile menu |
-| `src/components/Hero.jsx` | Violet hero panel, service slider, quick finder bar |
-| `src/components/Sections.jsx` | Stats, Services, How We Work (sticky stepper), Destinations carousel, Why Us, Events, Testimonial, CTA |
-| `src/components/Footer.jsx` | Footer with social links |
-| `src/pages/ServicesPage.jsx` | `/services`: hero, sticky section menu, one section per service, compliance |
-| `src/servicesData.js` | Services page copy, taken from the live "Our Services" page |
-| `src/scroll.js` | Shared smooth-scroll helper (`scrollToId`) |
-| `src/pages/DestinationPage.jsx` | `/destinations/:slug` template: hero with at-a-glance figures, quick facts, searchable partner schools, how we help, other destinations |
-| `src/partnerSchools.js` | Generated from the client's `Partner_Schools_2026_Cleaned.xlsx`: direct schools (main list) and third-party partner schools (on request) per destination; Europe grouped by country |
-| `scripts/` | `parse_partners.py` + `gen_partners.py` regenerate `partnerSchools.js` from the workbook |
-| `src/destinationsData.js` | Destination facts, ledes and at-a-glance figures (from the live site); China added |
-| `src/pages/ContactPage.jsx` | `/contact`: consultation form; posts JSON to `VITE_ENQUIRY_ENDPOINT` (set in Vercel) |
-| `src/pages/AboutPage.jsx`, `src/pages/AccommodationPage.jsx`, `src/aboutData.js` | `/about` and `/accommodation`, from the live pages (British English) |
-| `src/legal.js` | Legal links, general disclaimer, privacy notice, complaints intro, office address |
-| `src/components/NotReady.jsx` | Placeholder shown for routes not built yet |
-| `src/components/fx.jsx` | Reusable effects: custom cursor, reveal, split text, counter, magnetic, tilt |
-| `src/styles.css` | Brand tokens and all styles |
-| `public/images/` | Images downloaded from the live site |
+| `src/content.js` | Copy from the 1 Dec 2026 revision brief: hero, pathways, student and institutional services, approach, why, events, testimonials, insights, about, offices, compliance, navigation |
+| `src/data.js` | Shared helpers (`path`, `sec`, `img`) and social links |
+| `src/seo.js` | Per-page title, description, canonical and social tags; `noindex` unless `VITE_ALLOW_INDEXING=true` |
+| `src/components/Nav.jsx`, `MobileMenu.jsx` | Six dropdown groups (For Students, For Institutions, About Us, Insights & Resources, Events, Contact Us) and Get Started |
+| `src/components/Hero.jsx` | Hero: headline, subheadline, two calls to action, service-label photo card, presence indicator |
+| `src/components/Sections.jsx` | Home sections, also reused by inner pages |
+| `src/components/PageHero.jsx`, `Offices.jsx` | Shared inner-page header and regional office cards |
+| `src/pages/StudentsPage.jsx` | `/students` (also `/services`): six student services with detail lists from `src/servicesData.js` |
+| `src/pages/InstitutionsPage.jsx` | `/institutions` landing page and `/institutions/<slug>` service pages |
+| `src/pages/InfoPages.jsx` | `/events`, `/events/<slug>`, `/insights`, `/compliance`, `/destinations` |
+| `src/pages/ContactPage.jsx` | `/contact` and `/partner-with-us`: separate student and institutional enquiry forms |
+| `src/pages/DestinationPage.jsx`, `src/destinationsData.js`, `src/partnerSchools.js` | `/destinations/:slug` |
+| `src/programmes.js`, `src/components/FeaturedProgrammes.jsx` | Featured master's programmes and the programme finder |
+| `src/pages/AboutPage.jsx`, `AccommodationPage.jsx`, `src/aboutData.js` | `/about` (team list in `aboutData.js`) and `/accommodation` |
+| `src/legal.js` | Legal links, disclaimer, privacy notices |
+| `src/components/fx.jsx` | Reveal, split text, magnetic, tilt, cursor |
+| `public/images/photos/` | Web-sized copies of the client's event photos. The raw drop in `public/assets/` is git-ignored (about 400 MB) |
 
 ## Brand tokens
 
@@ -50,13 +48,27 @@ npm run dev
 | Coral (accent) | `#FB7751` |
 | Font | Plus Jakarta Sans |
 
-## Status
+## Status (revision of 1 December 2026)
 
-Done: home (`/`), the seven study destinations (`/destinations/uk`, `usa`, `canada`, `ireland`, `australia`, `europe`, `new-zealand`) and services (`/services`, with `#academic-counseling`, `#admission-support`, `#visa-application`, `#flight-offers`, `#industry-compliance`). Every other route (`/about`, `/contact`, `/accommodation`, ...) shows a "Not yet developed" page. Nothing links to the live site. `vercel.json` rewrites all routes to `index.html`.
+Built from the brief: hero, navigation, who we are, the two pathways, student services, the Gryn Index approach (8 steps), study destinations (UK, Canada, Australia, Europe), why Gryn Index, events (upcoming and past, with a page per past event), student experiences, institutional engagement, insights (planned articles marked "In preparation"), closing section, footer, About (who we are, vision and mission, values, leadership, regional presence), Compliance and Standards, institutional services landing page plus five service pages, separate student and institutional forms, per-page SEO tags.
+
+Waiting on Gryn Index (next phase):
+- **CRM**: Monday.com form endpoints for each workflow. Set `VITE_STUDENT_ENQUIRY_ENDPOINT` and `VITE_INSTITUTION_ENQUIRY_ENDPOINT`. Until then the forms say online enquiries are not connected. A hidden honeypot field filters simple spam bots.
+- **Offices**: verified address, phone, email and opening hours for the Ghana and Australia offices (only Ikeja is published) — `offices` in `src/content.js`.
+- **Leadership**: approved biographies and official positions; the page shows the existing team list.
+- **Events**: dates, participating institutions and registration details for each past event (titles describe the photos: Lagos and Abuja information sessions, Abuja alumni evening, Covenant University fair; please confirm). Photos show Loughborough University branding; confirm this may be shown. No upcoming events are listed.
+- **Testimonials**: Oluwabunmi Ogunnubi's destination, institution, programme and photo, with permission; confirm Kelechi Ndudi Okoro's is still approved.
+- **Insights**: the six articles (author, date, sources) and a content management system for staff.
+- **Destination pages**: restructure to the brief's list (education system, qualification levels, admission requirements, fees and living costs, scholarships, visa considerations, timelines, FAQs, last-reviewed date) with verified figures. USA, Ireland, New Zealand and China pages still exist but are no longer linked from the home page or menus; confirm which destinations have active counselling capacity.
+- **Legal**: the full approved policies (routes still show placeholders).
+- **Technical**: analytics and consent, production domain, sitemap and robots.txt, CMS, and making content visible if scroll animations fail.
+
+Removed from the home page because the brief rules out unapproved claims: the statistics row (900+, 2,000+, 10 offices, 11 destinations) and the About page's "300 successful student travels".
 
 Design rules: violet and black are the only gradient pair; green, coral and pink are never blended together; buttons have no shadows.
 
-Content notes for the client:
+## Earlier content notes
+
 - Several service and destination blurbs were cut off mid-sentence on the live site; here they end at the last complete clause.
 - The "Building Values" event says "June 17th" with no year. Confirm the date, or replace it with the next upcoming event.
 - No phone number or email appears on the home page. Add them to the footer once confirmed.
@@ -67,7 +79,7 @@ Content notes for the client:
 - Names are tidied (typos, casing, provider suffixes like "- OIEG"), de-duplicated across agencies; "Unconfirmed partner" entries (NZ, USA) are included.
 - University of Law is listed as a UK direct school; the sheet's "(signing in progress)" label is not shown.
 - Destinations with no direct schools (New Zealand, China) show their partner schools as the main list.
-- "Get Accommodation" in the nav opens https://grynindex-accommodation.studentacco.com/ in a new tab.
+- The accommodation page links to https://grynindex-accommodation.studentacco.com/ in a new tab.
 
 ## Before final publication (client instructions, 27 Nov 2026)
 

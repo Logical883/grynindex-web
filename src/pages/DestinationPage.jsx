@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, ExternalLink, Glob
 import { destinationPages, pathwayPartnersImage, INFO_REVIEWED } from '../destinationsData'
 import Flag from '../components/Flag'
 import { COUNTRY_FLAG } from '../countryFlags'
-import { serviceSections } from '../servicesData'
+import { studentServices } from '../content'
 import { Reveal, SplitText, Magnetic } from '../components/fx'
 import { CTA } from '../components/Sections'
 import { scrollToId } from '../scroll'
@@ -376,13 +376,13 @@ function HowWeHelp({ d }) {
         <Reveal as="p" className="lede" delay={0.1}>One team guides your entire study abroad process.</Reveal>
       </div>
       <div className="help-grid">
-        {serviceSections.map((s, i) => (
-          <Reveal key={s.id} delay={i * 0.07}>
-            <a href={`/services#${s.id}`} className="help-card">
-              <span className="help-num">{s.num}</span>
+        {studentServices.items.map((s, i) => (
+          <Reveal key={s.id} delay={(i % 3) * 0.07}>
+            <a href={`/students#${s.id}`} className="help-card">
+              <span className="help-num">{String(i + 1).padStart(2, '0')}</span>
               <span className="fact-icon"><s.icon size={20} strokeWidth={1.75} /></span>
               <strong>{s.title}</strong>
-              <small>{s.short}</small>
+              <small>{s.text.split('. ')[0]}.</small>
               <span className="service-link">Learn more <ArrowUpRight size={16} /></span>
             </a>
           </Reveal>

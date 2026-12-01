@@ -1,6 +1,7 @@
-import { ArrowUp, ArrowUpRight } from 'lucide-react'
+import { ArrowUp } from 'lucide-react'
 import { socials, img, sec } from '../data'
-import { legalLinks, generalDisclaimer } from '../legal'
+import { legalLinks } from '../legal'
+import { footerText, TAGLINE, disclaimer, PRESENCE } from '../content'
 
 const paths = {
   TikTok: 'M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z',
@@ -14,52 +15,65 @@ export function SocialIcon({ name }) {
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={paths[name]} /></svg>
 }
 
+const columns = [
+  { title: 'For Students', links: [
+    ['Study Destinations', '/destinations'], ['Education Counselling', '/students#education-counselling'], ['Admissions Support', '/students#admissions-support'],
+    ['Scholarships and Financial Planning', '/students#scholarships'], ['Student Visa Support', '/students#visa-support'], ['Accommodation', '/accommodation'],
+  ] },
+  { title: 'For Institutions', links: [
+    ['International Student Recruitment', '/institutions/student-recruitment'], ['In-Country Representation', '/institutions/in-country-representation'],
+    ['Recruitment Quality Assurance', '/institutions/recruitment-quality'], ['Education Marketing and Events', '/institutions/education-marketing'],
+    ['Market Intelligence', '/institutions/market-intelligence'], ['Partner With Us', '/partner-with-us'],
+  ] },
+  { title: 'Our Organisation', links: [
+    ['About Gryn Index', '/about'], ['Our Leadership', '/about#leadership'], ['Our Offices', '/about#regional-presence'],
+    ['Events', '/events'], ['Insights', '/insights'], ['Contact Us', '/contact'],
+  ] },
+]
+
 export default function Footer() {
-  const links = [
-    ['Our Services', '/services'], ['How We Work', sec('process')], ['Study Locations', sec('destinations')], ['Events', sec('events')],
-    ['Accommodation', '/accommodation'], ['About Us', '/about'], ['Contact', '/contact'],
-  ]
   return (
     <footer className="footer" data-dark>
       <div className="container footer-top">
         <div className="footer-brand">
           <span className="footer-logo"><img src={img('gryn-logo-light.svg')} alt="Gryn Index Initiative" /></span>
-          <p>At Gryn Index, we simplify your path to global education by providing seamless international education processes with expert guidance.</p>
-        </div>
-        <div>
-          <p className="footer-h">Quick Links</p>
-          <ul className="footer-links">
-            {links.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}
-          </ul>
-        </div>
-        <div>
-          <p className="footer-h">Follow Us</p>
+          <p>{footerText}</p>
+          <p className="footer-tagline">{TAGLINE}</p>
+          <p className="footer-h presence-h">Regional Presence</p>
+          <p className="footer-presence">{PRESENCE.join(' | ')}</p>
           <ul className="footer-social">
             {socials.map((s) => (
               <li key={s.name}>
-                <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.name}>
-                  <SocialIcon name={s.name} /><span>{s.name}</span><ArrowUpRight size={14} className="ext" />
-                </a>
+                <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.name}><SocialIcon name={s.name} /></a>
               </li>
             ))}
           </ul>
         </div>
+        {columns.map((c) => (
+          <div key={c.title}>
+            <p className="footer-h">{c.title}</p>
+            <ul className="footer-links">
+              {c.links.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}
+            </ul>
+          </div>
+        ))}
       </div>
       <div className="container footer-legal">
         <div>
-          <p className="footer-h">Legal</p>
+          <p className="footer-h">Compliance and Legal</p>
           <ul className="footer-legal-links">
+            <li><a href="/compliance">Our Standards</a></li>
             {legalLinks.map((l) => <li key={l.href}><a href={l.href}>{l.title}</a></li>)}
           </ul>
         </div>
         <div className="footer-disclaimer">
           <p className="footer-h">Disclaimer</p>
-          {generalDisclaimer.map((t) => <p key={t}>{t}</p>)}
+          {disclaimer.map((t) => <p key={t}>{t}</p>)}
         </div>
       </div>
       <div className="footer-word" aria-hidden="true">GRYN INDEX</div>
       <div className="container footer-bottom">
-        <span>©2026 Gryn Index. All Rights Reserved.</span>
+        <span>© 2026 Gryn Index. All Rights Reserved.</span>
         <a href={sec('top')} className="to-top">Back to top <ArrowUp size={14} /></a>
       </div>
     </footer>

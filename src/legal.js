@@ -13,14 +13,17 @@ export const legalLinks = [
 ]
 
 export const generalDisclaimer = [
-  'Gryn Index provides international education counselling, university application support and student visa application guidance.',
+  'Gryn Index provides international education counselling, university application support, student recruitment and institutional engagement services.',
   'Admission decisions, scholarship awards, visa approvals and immigration permissions are determined by the relevant educational institutions and government authorities.',
   'Tuition fees, admission requirements, scholarship opportunities, financial requirements, immigration regulations and application deadlines are subject to change.',
-  'Gryn Index does not guarantee admission, scholarships, visa approval, employment or permanent residency.',
+  'Gryn Index does not guarantee admission, scholarships, visa approval, employment or permanent residency. Where regulated immigration advice is required, individuals should consult an appropriately authorised professional.',
 ]
 
 export const privacyNotice =
   'The personal information you provide will be used to respond to your enquiry, assess your international education requirements and provide relevant counselling and application support. Your information will be processed in accordance with our Privacy Policy and applicable data protection legislation.'
+
+export const institutionPrivacyNotice =
+  'The information you provide will be used to respond to your institutional enquiry and to discuss potential areas of collaboration. It will be processed in accordance with our Privacy Policy and applicable data protection legislation.'
 
 export const complaintsIntro =
   'At Gryn Index, we value transparency, accountability and professional service delivery. Clients who have concerns about our services are encouraged to contact our designated complaints handling team so that their concerns can be reviewed and addressed appropriately.'

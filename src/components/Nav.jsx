@@ -1,95 +1,50 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { ArrowRight, ArrowUpRight, ChevronDown, CalendarDays } from 'lucide-react'
-import { nav, destinations, event, img, sec, ACCOMMODATION_URL } from '../data'
+import { ArrowRight, ChevronDown } from 'lucide-react'
+import { img, sec, path } from '../data'
+import { navGroups, photo } from '../content'
 import { Magnetic } from './fx'
 import MobileMenu from './MobileMenu'
 
-const regions = [
-  { label: 'UK & Europe', codes: ['UK', 'IE', 'EU'] },
-  { label: 'North America', codes: ['CA', 'US'] },
-  { label: 'Oceania', codes: ['AU', 'NZ'] },
-  { label: 'Asia', codes: ['CN'] },
-]
-const byCode = Object.fromEntries(destinations.map((d) => [d.code, d]))
+// Short introduction and photo shown beside each menu's links.
+const panelInfo = {
+  'For Students': { text: 'Guidance from your first consultation to your transition into international education.', image: photo('abuja-student') },
+  'For Institutions': { text: 'Recruitment, representation and market development services across Africa.', image: photo('discussion') },
+  'About Us': { text: 'An international education recruitment and management organisation.', image: photo('team-banner') },
+  'Insights & Resources': { text: 'Information, practical guidance and perspectives on international education.', image: photo('lagos-speaker') },
+  Events: { text: 'Education fairs, open days, webinars and information sessions.', image: photo('lagos-room') },
+  'Contact Us': { text: 'Separate enquiry routes for students and institutions.', image: photo('advising') },
+}
 
-function ServicesPanel({ close }) {
+function Panel({ group, close }) {
+  const info = panelInfo[group.label]
   return (
     <div className="mega-grid">
       <div className="mega-left">
-        <a href="/services" className="mega-heading mega-heading-link" onClick={close}>Our Services <ArrowRight size={14} /></a>
-        <div className="mega-tiles">
-          {nav.services.map(({ title, icon: Icon, short, href }) => (
-            <a key={title} href={href} className="mega-tile" onClick={close}>
-              <span className="tile-icon"><Icon size={18} strokeWidth={1.75} /></span>
-              <span>
-                <strong>{title}</strong>
-                <small>{short}</small>
-              </span>
-            </a>
+        <a href={group.href} className="mega-heading mega-heading-link" onClick={close}>{group.label} <ArrowRight size={14} /></a>
+        <ul className="mega-list">
+          {group.links.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} onClick={close}><span>{l.label}</span><ArrowRight size={15} /></a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
       <div className="mega-right">
-        <p className="mega-heading">Explore</p>
-        <div className="mega-links">
-          {nav.explore.map(({ title, icon: Icon, href, text }) => (
-            <a key={title} href={href} className="mega-link" onClick={close}>
-              <Icon size={16} strokeWidth={1.75} />
-              <span><strong>{title}</strong><small>{text}</small></span>
-            </a>
-          ))}
-        </div>
-        <a href={sec('events')} className="mega-feature" onClick={close}>
-          <img src={event.flyer} alt="" />
+        <a href={group.href} className="mega-feature tall" onClick={close}>
+          <img src={info.image} alt="" />
           <span>
-            <em className="pill-soft"><CalendarDays size={12} /> Past event</em>
-            <strong>{event.title}</strong>
-            <small>{event.venue}</small>
+            <strong>{group.label}</strong>
+            <small>{info.text}</small>
           </span>
-          <ArrowUpRight className="mega-feature-arrow" size={18} />
         </a>
       </div>
     </div>
   )
 }
 
-function DestinationsPanel({ close }) {
-  return (
-    <div className="mega-grid">
-      <div className="mega-left">
-        <p className="mega-heading">Study Destinations</p>
-        <div className="mega-regions">
-          {regions.map((r) => (
-            <div key={r.label}>
-              <p className="mega-sub">{r.label}</p>
-              {r.codes.map((c) => (
-                <a key={c} href={byCode[c].href} className="mega-dest" onClick={close}>
-                  <span className="code-chip">{c}</span>
-                  {byCode[c].name.replace('The ', '')}
-                </a>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="mega-right">
-        <a href={sec('destinations')} className="mega-feature tall" onClick={close}>
-          <img src={img('Canada.jpg')} alt="" />
-          <span>
-            <em className="pill-soft">7 destinations</em>
-            <strong>Not sure where to study?</strong>
-            <small>Our counsellors match your goals, budget and profile to the right country and university.</small>
-          </span>
-          <ArrowUpRight className="mega-feature-arrow" size={18} />
-        </a>
-      </div>
-    </div>
-  )
-}
-
-const menus = { services: ServicesPanel, destinations: DestinationsPanel }
+const isCurrent = (g) => path === g.href || path.startsWith(`${g.href}/`) || g.links.some((l) => l.href.split('#')[0].split('?')[0] === path)
 
 export default function Nav() {
   const [open, setOpen] = useState(null)
@@ -117,11 +72,28 @@ export default function Nav() {
     return () => mq.removeEventListener('change', onChange)
   }, [mobile])
 
-  const enter = (k) => { clearTimeout(timer.current); setOpen(k) }
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => e.key === 'Escape' && setOpen(null)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const openedAt = useRef(0)
+  const enter = (k) => {
+    clearTimeout(timer.current)
+    if (k !== open) openedAt.current = Date.now()
+    setOpen(k)
+  }
+  // A click right after hover opened the menu should not close it again.
+  const clickGroup = (k) => {
+    if (open === k && Date.now() - openedAt.current > 400) setOpen(null)
+    else { openedAt.current = Date.now(); setOpen(k) }
+  }
   const leave = () => { timer.current = setTimeout(() => setOpen(null), 160) }
   const close = useCallback(() => { setOpen(null); setMobile(false) }, [])
   const toggleMobile = () => setMobile((v) => !v)
-  const Panel = open && menus[open]
+  const group = navGroups.find((g) => g.label === open)
 
   return (
     <motion.header
@@ -136,25 +108,22 @@ export default function Nav() {
         </a>
 
         <ul className="nav-links">
-          <li onMouseEnter={() => enter(null)}><a href={sec('top')}>Home</a></li>
-          <li onMouseEnter={() => enter(null)}><a href="/about">About Us</a></li>
-          <li onMouseEnter={() => enter(null)}><a href={sec('events')}>Events</a></li>
-          {[['services', 'Services'], ['destinations', 'Study Locations']].map(([k, label]) => (
-            <li key={k} onMouseEnter={() => enter(k)}>
-              <button className={open === k ? 'active' : ''} aria-expanded={open === k} onClick={() => setOpen(open === k ? null : k)}>
-                {label} <ChevronDown size={14} className="chev" />
+          {navGroups.map((g) => (
+            <li key={g.label} onMouseEnter={() => enter(g.label)}>
+              <button
+                className={`${open === g.label ? 'active' : ''} ${isCurrent(g) ? 'current' : ''}`}
+                aria-expanded={open === g.label}
+                onClick={() => clickGroup(g.label)}
+              >
+                {g.label} <ChevronDown size={14} className="chev" />
               </button>
             </li>
           ))}
-          <li onMouseEnter={() => enter(null)}><a href="/accommodation">Accommodation</a></li>
-          <li onMouseEnter={() => enter(null)}><a href="/contact">Contact</a></li>
         </ul>
 
         <div className="nav-cta">
           <Magnetic strength={0.25}>
-            <a href={ACCOMMODATION_URL} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-sm">
-              Get Accommodation <ArrowUpRight size={15} />
-            </a>
+            <a href="/contact" className="btn btn-dark btn-sm">Get Started <ArrowRight size={15} /></a>
           </Magnetic>
           <button className={`burger ${mobile ? 'is-open' : ''}`} aria-label={mobile ? 'Close menu' : 'Open menu'} aria-expanded={mobile} aria-controls="mobile-menu" onClick={toggleMobile}>
             <span className="burger-line" /><span className="burger-line" />
@@ -163,7 +132,7 @@ export default function Nav() {
       </nav>
 
       <AnimatePresence>
-        {Panel && (
+        {group && (
           <motion.div
             key="mega"
             className="mega"
@@ -175,7 +144,7 @@ export default function Nav() {
           >
             <AnimatePresence mode="wait">
               <motion.div key={open} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.2 }}>
-                <Panel close={close} />
+                <Panel group={group} close={close} />
               </motion.div>
             </AnimatePresence>
           </motion.div>

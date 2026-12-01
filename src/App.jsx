@@ -4,49 +4,80 @@ import { useScroll } from 'motion/react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import { ProgrammeFinder } from './components/FeaturedProgrammes'
-import { Stats, Services, Process, Destinations, Why, Events, Testimonial, CTA } from './components/Sections'
+import {
+  Intro, Pathways, StudentServices, Process, Destinations, Why, Events, Testimonials, Engagement, Insights, CTA,
+} from './components/Sections'
 import Footer from './components/Footer'
 import NotReady from './components/NotReady'
-import ServicesPage from './pages/ServicesPage'
+import StudentsPage from './pages/StudentsPage'
+import InstitutionsPage, { InstitutionServicePage } from './pages/InstitutionsPage'
 import ContactPage from './pages/ContactPage'
 import AboutPage from './pages/AboutPage'
 import AccommodationPage from './pages/AccommodationPage'
 import DestinationPage from './pages/DestinationPage'
+import { EventsPage, EventPage, InsightsPage, CompliancePage, DestinationsIndex } from './pages/InfoPages'
 import { destinationBySlug } from './destinationsData'
+import { institutionBySlug, pastEvents } from './content'
 import { Cursor, ScrollProgress } from './components/fx'
 import { path } from './data'
 import { setLenis, scrollToId } from './scroll'
+import { applySeo } from './seo'
 
 function Home() {
   return (
     <>
       <Hero />
+      <Intro />
+      <Pathways />
+      <StudentServices />
+      <Process />
+      <Destinations />
       <ProgrammeFinder
         eyebrow="UK and Canada"
         title="Explore Featured Programmes"
         intro="Explore selected master’s programmes in the UK and Canada. Compare entry requirements, tuition fees and intakes, then check which options are available to you through Gryn Index."
       />
-      <Stats />
-      <Services />
-      <Process />
-      <Destinations />
       <Why />
       <Events />
-      <Testimonial />
+      <Testimonials />
+      <Engagement />
+      <Insights />
       <CTA />
     </>
   )
 }
 
 // Built pages; every other route shows the "Not yet developed" placeholder.
-const pages = { '/': Home, '/services': ServicesPage, '/contact': ContactPage, '/about': AboutPage, '/accommodation': AccommodationPage }
-const destination = path.startsWith('/destinations/') ? destinationBySlug[path.split('/')[2]] : null
+const pages = {
+  '/': Home,
+  '/students': StudentsPage,
+  '/services': StudentsPage, // old address
+  '/institutions': InstitutionsPage,
+  '/contact': ContactPage,
+  '/partner-with-us': ContactPage,
+  '/about': AboutPage,
+  '/accommodation': AccommodationPage,
+  '/destinations': DestinationsIndex,
+  '/events': EventsPage,
+  '/insights': InsightsPage,
+  '/compliance': CompliancePage,
+}
+
+function route() {
+  const [, first, second] = path.split('/')
+  if (second && first === 'destinations' && destinationBySlug[second]) return <DestinationPage destination={destinationBySlug[second]} />
+  if (second && first === 'institutions' && institutionBySlug[second]?.seo) return <InstitutionServicePage service={institutionBySlug[second]} />
+  const event = first === 'events' && pastEvents.find((e) => e.slug === second)
+  if (event) return <EventPage event={event} />
+  const Page = pages[path]
+  return Page ? <Page /> : <NotReady path={path} />
+}
 
 export default function App() {
   const { scrollYProgress } = useScroll()
-  const Page = pages[path]
 
   useEffect(() => {
+    applySeo(path)
     let lenis = null
     let id
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -58,7 +89,23 @@ export default function App() {
     // Arriving with a "#section" in the URL: jump there once the layout has settled.
     const hash = decodeURIComponent(window.location.hash.slice(1))
     if (hash) setTimeout(() => scrollToId(hash, { immediate: true }), 120)
-    return () => { cancelAnimationFrame(id); lenis?.destroy(); setLenis(null) }
+
+    // Links to a section of the page already open ("/students#visa-support" while on
+    // /students) scroll smoothly instead of jumping.
+    const onClick = (e) => {
+      const a = e.target.closest?.('a[href]')
+      if (!a || a.target || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return
+      const url = new URL(a.href, window.location.href)
+      if (url.origin !== window.location.origin || !url.hash) return
+      const samePage = (url.pathname.replace(/\/+$/, '') || '/') === path && url.search === window.location.search
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)))
+      if (!samePage || !target) return
+      e.preventDefault()
+      scrollToId(target.id)
+      history.replaceState(null, '', url.hash)
+    }
+    document.addEventListener('click', onClick)
+    return () => { cancelAnimationFrame(id); lenis?.destroy(); setLenis(null); document.removeEventListener('click', onClick) }
   }, [])
 
   return (
@@ -66,9 +113,7 @@ export default function App() {
       <ScrollProgress progress={scrollYProgress} />
       <Cursor />
       <Nav />
-      <main>
-        {destination ? <DestinationPage destination={destination} /> : Page ? <Page /> : <NotReady path={path} />}
-      </main>
+      <main>{route()}</main>
       <Footer />
     </>
   )

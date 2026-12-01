@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Raw photo drops (optimised copies live in public/images/photos)
+public/assets/

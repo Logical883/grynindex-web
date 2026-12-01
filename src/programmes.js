@@ -149,5 +149,5 @@ export function eligibilityHref(p, from) {
   const destination = { uk: 'United Kingdom', canada: 'Canada' }[p.country]
   const q = new URLSearchParams({ university: p.university, course: p.course, intake: p.intake, destination })
   if (from) q.set('from', from)
-  return `/contact?${q.toString()}#consultation`
+  return `/contact?${q.toString()}#student-enquiry`
 }

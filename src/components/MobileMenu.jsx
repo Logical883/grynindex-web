@@ -1,24 +1,18 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowUpRight, ChevronDown, X } from 'lucide-react'
-import { services, destinations, sec, path, ACCOMMODATION_URL } from '../data'
+import { ArrowRight, ChevronDown, X } from 'lucide-react'
+import { sec, path } from '../data'
+import { navGroups } from '../content'
 
 const ease = [0.65, 0, 0.35, 1]
 
+const slug = (label) => label.toLowerCase().replace(/[^a-z]+/g, '-')
 const GROUPS = [
   { label: 'Home', href: sec('top'), match: '/' },
-  { label: 'About us', href: '/about', match: '/about' },
-  { label: 'Events', href: sec('events') },
-  {
-    label: 'Services', href: '/services', match: '/services',
-    sub: { title: 'What we offer', all: 'All services', links: services.map((s) => ({ label: s.title, href: s.href })) },
-  },
-  {
-    label: 'Study locations', href: sec('destinations'), match: '/destinations',
-    sub: { title: 'Destinations', all: 'All destinations', links: destinations.map((d) => ({ label: d.name.replace(/^The /, ''), href: d.href })) },
-  },
-  { label: 'Accommodation', href: '/accommodation', match: '/accommodation' },
-  { label: 'Contact', href: '/contact', match: '/contact' },
+  ...navGroups.map((g) => ({
+    label: g.label, href: g.href, match: g.href,
+    sub: { title: g.label, all: `${g.label} overview`, links: g.links },
+  })),
 ]
 
 const isCurrent = (g) => g.match && (g.match === '/' ? path === '/' : path.startsWith(g.match))
@@ -69,7 +63,7 @@ export default function MobileMenu({ open, onClose }) {
                         type="button"
                         className={`m-head m-toggle ${isCurrent(g) ? 'is-current' : ''}`}
                         aria-expanded={expanded === g.label}
-                        aria-controls={`m-sub-${g.match.slice(1)}`}
+                        aria-controls={`m-sub-${slug(g.label)}`}
                         onClick={() => setExpanded((v) => (v === g.label ? null : g.label))}
                       >
                         {g.label}
@@ -78,7 +72,7 @@ export default function MobileMenu({ open, onClose }) {
                       <AnimatePresence initial={false}>
                         {expanded === g.label && (
                           <motion.div
-                            id={`m-sub-${g.match.slice(1)}`}
+                            id={`m-sub-${slug(g.label)}`}
                             className="m-collapse"
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
@@ -86,8 +80,7 @@ export default function MobileMenu({ open, onClose }) {
                             transition={{ duration: 0.35, ease }}
                           >
                             <div className="m-subgroup">
-                              <p className="m-subtitle">{g.sub.title}</p>
-                              <ul>
+                                                            <ul>
                                 <li><a href={g.href} onClick={onClose}>{g.sub.all}</a></li>
                                 {g.sub.links.map((l) => (
                                   <li key={l.href}><a href={l.href} onClick={onClose}>{l.label}</a></li>
@@ -104,8 +97,8 @@ export default function MobileMenu({ open, onClose }) {
                 </li>
               ))}
             </ul>
-            <a href={ACCOMMODATION_URL} target="_blank" rel="noopener noreferrer" className="m-cta" onClick={onClose}>
-              Get Accommodation <ArrowUpRight size={16} />
+            <a href="/contact" className="m-cta" onClick={onClose}>
+              Get Started <ArrowRight size={16} />
             </a>
           </motion.nav>
         </div>

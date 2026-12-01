@@ -1,80 +1,107 @@
 import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useMotionValueEvent } from 'motion/react'
+import { ArrowRight, ArrowUpRight, CalendarDays, Info, MapPin, Quote } from 'lucide-react'
+import { img } from '../data'
 import {
-  ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MapPin,
-  Quote, ShieldCheck, Headphones, Building, Globe, Ticket, GraduationCap, BadgeCheck,
-} from 'lucide-react'
-import { services, steps, destinations, stats, event, testimonial, img } from '../data'
-import { Reveal, SplitText, Counter, Magnetic, Tilt } from './fx'
+  intro, pathways, studentServices, approach, destinationsSection, why, eventsSection, pastEvents,
+  testimonials, testimonialsSection, engagement, insights, closing, PRESENCE,
+} from '../content'
+import { Reveal, SplitText, Magnetic, Tilt } from './fx'
 
 const ease = [0.22, 1, 0.36, 1]
 
-function Eyebrow({ children, light }) {
+export function Eyebrow({ children, light }) {
   return <p className={`eyebrow ${light ? 'light' : ''}`}>{children}</p>
 }
 
-/* ---------- Stats + accreditation ---------- */
-export function Stats() {
+/* ---------- Who we are ---------- */
+export function Intro() {
   return (
-    <section className="stats container">
-      <div className="stats-grid">
-        {stats.map((s, i) => (
-          <Reveal key={s.label} delay={i * 0.08} className="stat">
-            <strong><Counter value={s.value} suffix={s.suffix} /></strong>
-            <span>{s.label}</span>
-          </Reveal>
-        ))}
+    <section id="who-we-are" className="section container intro">
+      <div className="intro-copy">
+        <Eyebrow>{intro.label}</Eyebrow>
+        <SplitText className="display" text={intro.title} />
+        <div className="intro-text">
+          {intro.body.map((t, i) => <Reveal as="p" key={i} delay={i * 0.06} className={i === 0 ? 'intro-lead' : 'svc-body'}>{t}</Reveal>)}
+        </div>
       </div>
-      <Reveal className="accredit">
-        <p>Accreditations &amp; training</p>
-        <img src={img('Certifications.jpg')} alt="ICEF Agency Status accreditation, British Council-trained education counsellors, ABCC" />
+      <Reveal className="intro-photo" delay={0.1}>
+        <img src={intro.image} alt="The Gryn Index team with university representatives at an information session" loading="lazy" />
+        <span className="glass-chip intro-chip">
+          <span className="chip-ico"><MapPin size={16} /></span>
+          <span><strong>{PRESENCE.join(' | ')}</strong><small>Regional presence</small></span>
+        </span>
       </Reveal>
     </section>
   )
 }
 
-/* ---------- Services ---------- */
-export function Services() {
+/* ---------- Two service pathways ---------- */
+export function Pathways() {
   return (
-    <section id="services" className="section container">
-      <div className="section-head">
-        <div>
-          <Eyebrow>Our Services</Eyebrow>
-          <SplitText className="display" text="Everything you need, from first question to boarding pass" />
-        </div>
-        <Reveal as="p" className="lede" delay={0.2}>
-          Gryn Index is an international education consultancy dedicated to helping students discover suitable academic opportunities, secure university admissions and navigate the student visa application process with confidence. From your first consultation to your departure, our experienced team provides personalised support tailored to your academic background, career aspirations and financial circumstances.
+    <section id="pathways" className="container pathways">
+      {pathways.map(({ key, label, icon: Icon, image, title, body, cta, href }, i) => (
+        <Reveal key={key} delay={i * 0.1} className={`pathway-card ${key === 'institutions' ? 'dark' : ''}`} data-dark={key === 'institutions' ? '' : undefined}>
+          <div className="pathway-media"><img src={image} alt="" loading="lazy" /></div>
+          <div className="pathway-body">
+            <span className="pathway-label"><span className="tile-icon"><Icon size={18} strokeWidth={1.75} /></span>{label}</span>
+            <h2 className="pathway-title">{title}</h2>
+            {body.map((t) => <p key={t}>{t}</p>)}
+            <a href={href} className={`btn ${key === 'institutions' ? 'btn-light' : 'btn-dark'} pathway-cta`}>{cta} <ArrowRight size={16} /></a>
+          </div>
         </Reveal>
-      </div>
-
-      <div className="service-grid">
-        {services.map(({ title, text, icon: Icon, image, href }, i) => (
-          <Reveal key={title} delay={i * 0.1}>
-            <Tilt className="service-card" max={6}>
-              <a href={href}>
-                <div className="service-media">
-                  <img src={image} alt="" loading="lazy" />
-                  <span className="service-num">0{i + 1}</span>
-                </div>
-                <div className="service-body">
-                  <span className="service-icon"><Icon size={20} strokeWidth={1.75} /></span>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                  <span className="service-link">Learn more <ArrowUpRight size={16} /></span>
-                </div>
-              </a>
-            </Tilt>
-          </Reveal>
-        ))}
-      </div>
+      ))}
     </section>
   )
 }
 
-/* ---------- How We Work: sticky heading + scroll-filled timeline ---------- */
+/* ---------- Student services (home summary; the full page reuses the cards) ---------- */
+export function StudentServiceCards({ items = studentServices.items, linked = true }) {
+  return (
+    <div className="ss-grid">
+      {items.map(({ id, icon: Icon, title, text, note }, i) => {
+        const Tag = linked ? 'a' : 'div'
+        return (
+          <Reveal key={id} delay={(i % 3) * 0.07}>
+            <Tag className="ss-card" {...(linked ? { href: `/students#${id}` } : {})}>
+              <span className="tile-icon"><Icon size={20} strokeWidth={1.75} /></span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              {note && <p className="ss-note"><Info size={14} /> <span>{note}</span></p>}
+              {linked && <span className="service-link">Learn more <ArrowUpRight size={16} /></span>}
+            </Tag>
+          </Reveal>
+        )
+      })}
+    </div>
+  )
+}
+
+export function StudentServices() {
+  const s = studentServices
+  return (
+    <section id="student-services" className="section container">
+      <div className="section-head">
+        <div>
+          <Eyebrow>{s.label}</Eyebrow>
+          <SplitText className="display" text={s.title} />
+        </div>
+        <Reveal as="p" className="lede" delay={0.1}>{s.intro}</Reveal>
+      </div>
+      <StudentServiceCards />
+      <Reveal className="section-foot">
+        <p>{s.closing}</p>
+        <Magnetic><a href="/contact#student-enquiry" className="btn btn-dark">{s.cta} <ArrowRight size={16} /></a></Magnetic>
+      </Reveal>
+    </section>
+  )
+}
+
+/* ---------- The Gryn Index approach: sticky heading + scroll-filled timeline ---------- */
 export function Process() {
   const ref = useRef(null)
   const [active, setActive] = useState(0)
+  const { steps } = approach
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 60%', 'end 70%'] })
   const line = useTransform(scrollYProgress, [0, 1], [0, 1])
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
@@ -86,9 +113,10 @@ export function Process() {
       <div className="grain" aria-hidden="true" />
       <div className="container process-inner">
         <div className="process-sticky">
-          <Eyebrow light>How We Work</Eyebrow>
-          <SplitText className="display light" text="Five steps. One seamless journey." />
-          <p className="lede light">Expert guidance at every stage, so nothing falls through the cracks.</p>
+          <Eyebrow light>{approach.label}</Eyebrow>
+          <SplitText className="display light" text={approach.title} />
+          <p className="lede light">{approach.intro}</p>
+          <p className="process-closing">{approach.closing}</p>
         </div>
 
         <ol className="process-steps">
@@ -99,7 +127,7 @@ export function Process() {
               transition={{ duration: 0.8, ease }}>
               <span className="step-marker"><Icon size={18} strokeWidth={1.75} /></span>
               <div>
-                <span className="step-num">Step 0{i + 1}</span>
+                <span className="step-num">Step {String(i + 1).padStart(2, '0')}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
               </div>
@@ -111,139 +139,114 @@ export function Process() {
   )
 }
 
-/* ---------- Study destinations carousel ---------- */
-export function Destinations() {
-  const track = useRef(null)
-  const scroll = (dir) => {
-    const el = track.current
-    const card = el.querySelector('.dest-card')
-    el.scrollBy({ left: dir * (card.offsetWidth + 24), behavior: 'smooth' })
-  }
+/* ---------- Study destinations ---------- */
+export function DestinationCards() {
   return (
-    <section id="destinations" className="section">
-      <div className="container section-head row">
-        <div>
-          <Eyebrow>Study Destinations</Eyebrow>
-          <SplitText className="display" text="Recommended destinations" />
-        </div>
-        <div className="carousel-ctrl">
-          <Magnetic><button onClick={() => scroll(-1)} aria-label="Previous destinations"><ChevronLeft size={20} /></button></Magnetic>
-          <Magnetic><button onClick={() => scroll(1)} aria-label="Next destinations"><ChevronRight size={20} /></button></Magnetic>
-        </div>
-      </div>
+    <div className="dest-grid">
+      {destinationsSection.items.map((d, i) => (
+        <motion.a key={d.code} href={d.href} className="dest-card"
+          initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+          transition={{ duration: 0.9, ease, delay: i * 0.08 }}>
+          <div className="dest-media">
+            <img src={d.image} alt="" loading="lazy" />
+            <span className="flag-chip">{d.code}</span>
+          </div>
+          <div className="dest-body">
+            <h3>{d.name}</h3>
+            <p>{d.text}</p>
+            <span className="dest-foot">{d.cta} <span className="circle-arrow"><ArrowRight size={14} /></span></span>
+          </div>
+        </motion.a>
+      ))}
+    </div>
+  )
+}
 
-      <div className="dest-track" ref={track}>
-        {destinations.map((d, i) => (
-          <motion.a key={d.code} href={d.href} className="dest-card"
-            initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            transition={{ duration: 0.9, ease, delay: (i % 4) * 0.08 }}>
-            <div className="dest-media">
-              {d.image ? <img src={d.image} alt="" loading="lazy" /> : <span className="media-fallback" aria-hidden="true">{d.code}</span>}
-              <span className="flag-chip"><Globe size={12} /> {d.code}</span>
-            </div>
-            <div className="dest-body">
-              <h3>{d.name}</h3>
-              <p>{d.text}</p>
-              <span className="dest-foot">Learn more <span className="circle-arrow"><ArrowRight size={14} /></span></span>
-            </div>
-          </motion.a>
-        ))}
+export function Destinations() {
+  const s = destinationsSection
+  return (
+    <section id="destinations" className="section container">
+      <div className="section-head">
+        <div>
+          <Eyebrow>{s.label}</Eyebrow>
+          <SplitText className="display" text={s.title} />
+        </div>
+        <div className="lede-stack">
+          {s.intro.map((t, i) => <Reveal as="p" key={i} className="lede" delay={0.1 + i * 0.06}>{t}</Reveal>)}
+        </div>
       </div>
+      <DestinationCards />
     </section>
   )
 }
 
-/* ---------- Why choose us (hosts the team collage) ---------- */
+/* ---------- Why Gryn Index ---------- */
 export function Why() {
-  const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['5%', '-5%'])
-  const chipY = useTransform(scrollYProgress, [0, 1], [40, -40])
-  const points = [
-    { icon: Headphones, title: 'In-person & virtual support', text: 'Comprehensive in-person and virtual support throughout your international education journey, wherever you are.' },
-    { icon: Building, title: '10 offices', text: 'Real people you can meet, not anonymous online “experts”.' },
-    { icon: ShieldCheck, title: 'British Council-Trained Education Counsellors', text: 'Our team includes professionally trained education counsellors committed to ethical international student recruitment, responsible student counselling and accurate admissions guidance.' },
-    { icon: Globe, title: '11 destinations', text: 'UK, Canada, USA, Ireland, Australia, Europe, New Zealand and more.' },
-  ]
-  const chips = [
-    { cls: 'chip-a', icon: GraduationCap, title: '2,000+', sub: 'Offers to top universities' },
-    { cls: 'chip-b', icon: BadgeCheck, title: 'British Council', sub: 'Trained education counsellors' },
-    { cls: 'chip-c', icon: MapPin, title: '11 destinations', sub: '10 offices' },
-  ]
   return (
-    <section className="section container why" ref={ref}>
-      <div className="why-copy">
-        <Eyebrow>Why Gryn Index</Eyebrow>
-        <SplitText className="display" text="Elevate your study abroad journey" />
-        <Reveal as="p" className="lede">
-          At Gryn Index, we understand that choosing to study internationally is an important academic, personal and financial decision. Our experienced education counsellors provide personalised guidance, access to international institutions, professional application support and comprehensive visa preparation to help you make informed decisions about your future.
+    <section id="why" className="section container why-v2">
+      <div className="why-head">
+        <Eyebrow>{why.label}</Eyebrow>
+        <SplitText className="display" text={why.title} />
+        <Reveal as="p" className="why-closing" delay={0.1}>{why.closing}</Reveal>
+        <Reveal className="accredit" delay={0.15}>
+          <p>Accreditations &amp; training</p>
+          <img src={img('Certifications.jpg')} alt="ICEF Agency Status accreditation, British Council-trained education counsellors, ABCC" />
         </Reveal>
-        <div className="why-points">
-          {points.map(({ icon: Icon, title, text }, i) => (
-            <Reveal key={title} delay={i * 0.08} className="why-point">
-              <span className="why-icon"><Icon size={18} strokeWidth={1.75} /></span>
-              <h4>{title}</h4>
-              <p>{text}</p>
-            </Reveal>
-          ))}
-        </div>
       </div>
-
-      <Reveal className="why-visual">
-        <motion.div className="collage" style={{ y }}>
-          <img src={img('banner1.png')} alt="Gryn Index counsellors with students, and an accepted university application" />
-        </motion.div>
-        {chips.map(({ cls, icon: Icon, title, sub }, i) => (
-          <motion.div key={cls} className={`glass-chip ${cls}`} style={{ y: i === 1 ? y : chipY }}>
-            <span className="chip-ico"><Icon size={16} /></span>
-            <span><strong>{title}</strong><small>{sub}</small></span>
-          </motion.div>
+      <div className="why-points">
+        {why.points.map(({ icon: Icon, title, text }, i) => (
+          <Reveal key={title} delay={(i % 2) * 0.08} className="why-point">
+            <span className="why-icon"><Icon size={18} strokeWidth={1.75} /></span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </Reveal>
         ))}
-      </Reveal>
+      </div>
     </section>
   )
 }
 
 /* ---------- Events ---------- */
+export function EventCard({ e }) {
+  return (
+    <Tilt className="event-card" max={4}>
+      <a href={`/events/${e.slug}`}>
+        <div className="event-card-media"><img src={e.cover} alt="" loading="lazy" /><span className="pill-soft on-photo">{e.type}</span></div>
+        <div className="event-card-body">
+          <h3>{e.title}</h3>
+          <p><MapPin size={14} /> {e.city}</p>
+        </div>
+      </a>
+    </Tilt>
+  )
+}
+
 export function Events() {
+  const photos = pastEvents.flatMap((e) => e.gallery.slice(0, 3))
   return (
     <section id="events" className="section events">
       <div className="container">
         <div className="section-head">
           <div>
-            <Eyebrow>Our Events</Eyebrow>
-            <SplitText className="display" text="Explore Our Past Events" />
+            <Eyebrow>{eventsSection.label}</Eyebrow>
+            <SplitText className="display" text={eventsSection.title} />
           </div>
-          <Reveal as="p" className="lede" delay={0.1}>
-            Discover highlights from our previous education fairs, information sessions, seminars and community development initiatives. Through these events, Gryn Index connects students, parents and professionals with valuable insights, educational opportunities and expert guidance.
-          </Reveal>
+          <div className="lede-stack">
+            {eventsSection.body.map((t, i) => <Reveal as="p" key={i} className="lede" delay={0.1 + i * 0.06}>{t}</Reveal>)}
+            <Reveal className="btn-row" delay={0.2}>
+              <a href="/events#upcoming" className="btn btn-dark"><CalendarDays size={16} /> View Upcoming Events</a>
+              <a href="/events#past" className="btn btn-outline">Explore Past Events</a>
+            </Reveal>
+          </div>
         </div>
-
-        <div className="event-feature">
-          <Reveal className="event-flyer">
-            <Tilt max={5}>
-              <img src={event.flyer} alt="Gryn Index, Building Values event flyer" />
-            </Tilt>
-            <span className="badge-free"><Ticket size={14} /> Past event</span>
-          </Reveal>
-          <div className="event-info">
-            <Reveal as="p" className="event-kicker">{event.kicker}</Reveal>
-            <SplitText as="h3" className="event-title" text={event.title} />
-            <Reveal className="event-meta" delay={0.1}>
-              <span><MapPin size={16} /> {event.venue}</span>
-            </Reveal>
-            <Reveal delay={0.2}>
-              <Magnetic>
-                <a href="#event-highlights" className="btn btn-green">Explore Event Highlights <ArrowRight size={16} /></a>
-              </Magnetic>
-            </Reveal>
-          </div>
+        <div className="event-grid">
+          {pastEvents.map((e, i) => <Reveal key={e.slug} delay={i * 0.07}><EventCard e={e} /></Reveal>)}
         </div>
       </div>
 
-      <div id="event-highlights" className="marquee" aria-label="Past event highlights">
+      <div className="marquee" aria-label="Photos from Gryn Index events">
         <div className="marquee-track">
-          {[...event.gallery, ...event.gallery].map((src, i) => (
+          {[...photos, ...photos].map((src, i) => (
             <div className="marquee-item" key={i}><img src={src} alt="" loading="lazy" /></div>
           ))}
         </div>
@@ -252,25 +255,104 @@ export function Events() {
   )
 }
 
-/* ---------- Testimonial ---------- */
-export function Testimonial() {
+/* ---------- Student experiences ---------- */
+export function Testimonials() {
+  const s = testimonialsSection
   return (
-    <section className="section container testimonial">
-      <Eyebrow>Read Our Students' Reviews</Eyebrow>
-      <Reveal className="t-card">
-        <Quote className="t-quote-mark" size={56} strokeWidth={1} />
-        <SplitText as="blockquote" className="t-quote" text={`“${testimonial.quote}”`} stagger={0.012} />
-        <div className="t-person">
-          <span className="t-avatar">{testimonial.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
-          <span><strong>{testimonial.name}</strong><small>{testimonial.place}</small></span>
+    <section id="student-experiences" className="section container">
+      <div className="section-head">
+        <div>
+          <Eyebrow>{s.label}</Eyebrow>
+          <SplitText className="display" text={s.title} />
         </div>
+        <div className="lede-stack">
+          {s.body.map((t, i) => <Reveal as="p" key={i} className="lede" delay={0.1 + i * 0.06}>{t}</Reveal>)}
+        </div>
+      </div>
+      <div className="t-grid">
+        {testimonials.map((t, i) => (
+          <Reveal key={t.name} delay={i * 0.1} className="t-card-v2">
+            <Quote className="t-quote-mark" size={40} strokeWidth={1} />
+            <blockquote>{t.quote.map((p) => <p key={p}>{p}</p>)}</blockquote>
+            <div className="t-person">
+              <span className="t-avatar">{t.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
+              <span><strong>{t.name}</strong>{t.place && <small>{t.place}</small>}</span>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Institutional engagement ---------- */
+export function Engagement() {
+  return (
+    <section id="institutional-engagement" className="engage violet-panel" data-dark>
+      <div className="mesh" aria-hidden="true"><span className="blob b1" /><span className="blob b2" /></div>
+      <div className="grain" aria-hidden="true" />
+      <div className="container engage-inner">
+        <div>
+          <Eyebrow light>{engagement.label}</Eyebrow>
+          <SplitText className="display light" text={engagement.title} />
+          {engagement.body.map((t, i) => <Reveal as="p" key={i} className="engage-text" delay={0.05 * i}>{t}</Reveal>)}
+          <Reveal delay={0.2}>
+            <Magnetic>
+              <a href="/partner-with-us" className="btn-journey"><span className="arrow-disc"><ArrowRight size={16} /></span>{engagement.cta}</a>
+            </Magnetic>
+          </Reveal>
+        </div>
+        <Reveal className="engage-photos" delay={0.1}>
+          {engagement.photos.map((src, i) => <img key={src} src={src} alt="" loading="lazy" className={`p${i + 1}`} />)}
+          <p className="engage-caption">From Gryn Index information sessions and education fairs</p>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Insights ---------- */
+const catTitle = Object.fromEntries(insights.categories.map((c) => [c.id, c.title]))
+
+export function InsightCard({ a }) {
+  return (
+    <article className="insight-card">
+      <span className="pill-soft">{catTitle[a.category]}</span>
+      <h3>{a.title}</h3>
+      <span className="insight-status">In preparation</span>
+    </article>
+  )
+}
+
+export function Insights() {
+  return (
+    <section id="insights" className="section container">
+      <div className="section-head">
+        <div>
+          <Eyebrow>{insights.label}</Eyebrow>
+          <SplitText className="display" text={insights.title} />
+        </div>
+        <div className="lede-stack">
+          {insights.body.map((t, i) => <Reveal as="p" key={i} className="lede" delay={0.1 + i * 0.06}>{t}</Reveal>)}
+        </div>
+      </div>
+      <div className="insight-grid">
+        {insights.articles.slice(0, 3).map((a, i) => <Reveal key={a.title} delay={i * 0.08}><InsightCard a={a} /></Reveal>)}
+      </div>
+      <Reveal className="section-foot">
+        <p>Articles are being prepared and reviewed before publication.</p>
+        <a href="/insights" className="link-arrow">Visit Gryn Index Insights <ArrowRight size={15} /></a>
       </Reveal>
     </section>
   )
 }
 
-/* ---------- Closing CTA ---------- */
-export function CTA() {
+/* ---------- Closing CTA (home and inner pages) ---------- */
+export function CTA({ title = closing.title, text = closing.text, actions }) {
+  const buttons = actions || [
+    { label: 'Speak With a Counsellor', href: '/contact#student-enquiry' },
+    { label: 'Discuss an Institutional Partnership', href: '/partner-with-us' },
+  ]
   return (
     <section className="container cta-wrap">
       <motion.div className="cta violet-panel" data-dark
@@ -279,12 +361,14 @@ export function CTA() {
         viewport={{ once: true, margin: '-10% 0px' }} transition={{ duration: 1.2, ease }}>
         <div className="mesh" aria-hidden="true"><span className="blob b1" /><span className="blob b2" /></div>
         <div className="grain" aria-hidden="true" />
-        <SplitText className="cta-title" text="Start your study abroad journey today" />
-        <Reveal as="p" className="lede light" delay={0.2}>Book a free consultation with our counsellors and take the first step.</Reveal>
+        <SplitText className="cta-title" text={title} />
+        <Reveal as="p" className="lede light" delay={0.2}>{text}</Reveal>
         <Reveal delay={0.3} className="cta-actions">
-          <Magnetic strength={0.4}>
-            <a href="/contact" className="btn-orb">Get Started</a>
-          </Magnetic>
+          {buttons.map((b, i) => (
+            <a key={b.href} href={b.href} className={i === 0 ? 'btn-journey' : 'btn-outline-light'}>
+              {i === 0 && <span className="arrow-disc"><ArrowRight size={16} /></span>}{b.label}
+            </a>
+          ))}
         </Reveal>
       </motion.div>
     </section>
