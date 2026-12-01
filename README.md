@@ -36,7 +36,23 @@ npm run dev
 | `src/pages/AboutPage.jsx`, `AccommodationPage.jsx`, `src/aboutData.js` | `/about` (team list in `aboutData.js`) and `/accommodation` |
 | `src/legal.js` | Legal links, disclaimer, privacy notices |
 | `src/components/fx.jsx` | Reveal, split text, magnetic, tilt, cursor |
+| `server/enquiry.php`, `server/config.sample.php` | cPanel (PHP) endpoint for both enquiry forms |
+| `public/.htaccess` | Apache rules if the built site itself is hosted on cPanel |
 | `public/images/photos/` | Web-sized copies of the client's event photos. The raw drop in `public/assets/` is git-ignored (about 400 MB) |
+
+## Enquiry forms on cPanel
+
+Both forms (student and institutional) post JSON to `server/enquiry.php`. It checks required fields, the honeypot field and a per-visitor rate limit, emails the enquiry to the team for that form (Reply-To is the enquirer), sends the enquirer the brief's confirmation text, and appends a backup copy to a log file outside `public_html`.
+
+Setup:
+1. In cPanel, create a sending mailbox on the domain, e.g. `no-reply@grynindexedu.com` (*Email Accounts*).
+2. In *File Manager*, create `public_html/api/` and upload `server/enquiry.php` into it.
+3. Copy `server/config.sample.php` to `public_html/api/config.php` and fill in: allowed website addresses, recipients for student and institutional enquiries, the sending mailbox, and its SMTP settings (*Email Accounts > Connect Devices*). Use SMTP rather than PHP `mail()` for reliable delivery. `config.php` is not in git.
+4. Check PHP is 7.4 or newer (*MultiPHP Manager*).
+5. Set `VITE_ENQUIRY_ENDPOINT=https://<domain>/api/enquiry.php` where the site is built (Vercel environment variables, or a `.env.production` file before `npm run build` if hosting on cPanel), then rebuild.
+6. Send one test enquiry of each type and check the inboxes and `enquiries/enquiries.jsonl`.
+
+If the site itself is hosted on cPanel: run `npm run build` and upload the contents of `dist/` (including the hidden `.htaccess` and `404.html`) to `public_html/`, keeping the `api/` folder.
 
 ## Brand tokens
 
@@ -53,7 +69,7 @@ npm run dev
 Built from the brief: hero, navigation, who we are, the two pathways, student services, the Gryn Index approach (8 steps), study destinations (UK, Canada, Australia, Europe), why Gryn Index, events (upcoming and past, with a page per past event), student experiences, institutional engagement, insights (planned articles marked "In preparation"), closing section, footer, About (who we are, vision and mission, values, leadership, regional presence), Compliance and Standards, institutional services landing page plus five service pages, separate student and institutional forms, per-page SEO tags.
 
 Waiting on Gryn Index (next phase):
-- **CRM**: Monday.com form endpoints for each workflow. Set `VITE_STUDENT_ENQUIRY_ENDPOINT` and `VITE_INSTITUTION_ENQUIRY_ENDPOINT`. Until then the forms say online enquiries are not connected. A hidden honeypot field filters simple spam bots.
+- **Enquiry forms**: connected through cPanel (see *Enquiry forms on cPanel* below). Needs the recipient addresses and a sending mailbox.
 - **Offices**: verified address, phone, email and opening hours for the Ghana and Australia offices (only Ikeja is published) — `offices` in `src/content.js`.
 - **Leadership**: approved biographies and official positions; the page shows the existing team list.
 - **Events**: dates, participating institutions and registration details for each past event (titles describe the photos: Lagos and Abuja information sessions, Abuja alumni evening, Covenant University fair; please confirm). Photos show Loughborough University branding; confirm this may be shown. No upcoming events are listed.

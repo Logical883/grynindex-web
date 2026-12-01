@@ -1,0 +1,41 @@
+# For hosting the built site (the dist folder) on cPanel / Apache.
+# Real pages load the app; any other address gets 404.html with a 404 status.
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Always use HTTPS.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Existing files and folders (assets, images, api/enquiry.php) are served as they are.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Site pages (keep in step with src/App.jsx and vercel.json).
+  RewriteRule ^(students|institutions|contact|partner-with-us|about|accommodation|destinations|events|insights|compliance)/?$ /index.html [L]
+  RewriteRule ^(institutions|destinations|events)/[a-z0-9-]+/?$ /index.html [L]
+  RewriteRule ^(privacy-policy|terms-and-conditions|cookie-policy|refund-and-cancellation-policy|complaints-procedure|admission-and-visa-disclaimer|data-protection-notice|student-safeguarding-policy)/?$ /index.html [L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+# Long-lived caching for hashed build files and images.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

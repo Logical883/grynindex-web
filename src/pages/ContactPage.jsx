@@ -12,12 +12,14 @@ import { path } from '../data'
 
 const ease = [0.22, 1, 0.36, 1]
 
-// Each form posts to its own CRM workflow (Monday.com). Set these in Vercel's environment
-// variables. Until they are set, the form says online submission is not connected yet
-// instead of pretending to succeed.
+// Both forms post to the enquiry endpoint on the cPanel server (server/enquiry.php),
+// which emails the right team. Set VITE_ENQUIRY_ENDPOINT in the hosting environment,
+// e.g. https://grynindexedu.com/api/enquiry.php. A separate address per form can be set
+// with VITE_STUDENT_ENQUIRY_ENDPOINT / VITE_INSTITUTION_ENQUIRY_ENDPOINT. Until one is set,
+// the form says online submission is not connected yet instead of pretending to succeed.
 const ENDPOINTS = {
   student: import.meta.env.VITE_STUDENT_ENQUIRY_ENDPOINT || import.meta.env.VITE_ENQUIRY_ENDPOINT,
-  institution: import.meta.env.VITE_INSTITUTION_ENQUIRY_ENDPOINT,
+  institution: import.meta.env.VITE_INSTITUTION_ENQUIRY_ENDPOINT || import.meta.env.VITE_ENQUIRY_ENDPOINT,
 }
 
 const QUALIFICATIONS = ['Secondary school certificate (e.g. WASSCE, NECO)', 'Diploma / OND', 'HND', "Bachelor's degree", "Master's degree", 'Doctorate', 'Other']
@@ -83,6 +85,7 @@ function Select({ name, options, required = true, placeholder = 'Select an optio
 /* Shared submit logic: honeypot spam check, endpoint check, JSON post. */
 function useSubmit(kind) {
   const [status, setStatus] = useState('idle') // idle | sending | sent | error | offline
+  const [message, setMessage] = useState('')
   const submit = async (e) => {
     e.preventDefault()
     const form = e.currentTarget
@@ -101,23 +104,29 @@ function useSubmit(kind) {
     const endpoint = ENDPOINTS[kind]
     if (!endpoint) { setStatus('offline'); return }
     setStatus('sending')
+    setMessage('')
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ ...data, enquiryType: kind, source: 'website', submittedAt: new Date().toISOString() }),
       })
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      if (!res.ok) {
+        // The server explains rejected enquiries (missing field, too many attempts).
+        const body = await res.json().catch(() => ({}))
+        setMessage(res.status === 422 || res.status === 429 ? body.error || '' : '')
+        throw new Error(`HTTP ${res.status}`)
+      }
       form.reset()
       setStatus('sent')
     } catch {
       setStatus('error')
     }
   }
-  return [status, submit]
+  return [status, submit, message]
 }
 
-function Status({ status }) {
+function Status({ status, message }) {
   if (status !== 'error' && status !== 'offline') return null
   return (
     <div className="form-result bad" role="alert">
@@ -125,7 +134,7 @@ function Status({ status }) {
       <p>
         {status === 'offline'
           ? 'Online enquiries are not connected yet, so your enquiry was not sent. Please contact our office or try again later.'
-          : 'Sorry, your enquiry could not be sent. Please check your connection and try again.'}
+          : message || 'Sorry, your enquiry could not be sent. Please check your connection and try again.'}
       </p>
     </div>
   )
@@ -148,7 +157,7 @@ const Honeypot = () => (
 )
 
 function StudentForm() {
-  const [status, submit] = useSubmit('student')
+  const [status, submit, message] = useSubmit('student')
   const [prefill, setPrefill] = useState(readPrefill)
   const programme = prefill.course && prefill.university
   const clearProgramme = () => {
@@ -197,7 +206,7 @@ function StudentForm() {
         <input type="checkbox" name="privacyAccepted" value="yes" required />
         <span>{privacyNotice} See our <a href="/privacy-policy">Privacy Policy</a>.</span>
       </label>
-      <Status status={status} />
+      <Status status={status} message={message} />
       <button type="submit" className="btn btn-dark consult-submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending…' : FORMS.student.submit} <ArrowRight size={16} />
       </button>
@@ -206,7 +215,7 @@ function StudentForm() {
 }
 
 function InstitutionForm() {
-  const [status, submit] = useSubmit('institution')
+  const [status, submit, message] = useSubmit('institution')
   if (status === 'sent') return <Thanks lines={FORMS.institution.thanks} />
   const clearValidity = (e) => e.currentTarget.querySelectorAll('input[name="services"]').forEach((i) => i.setCustomValidity(''))
   return (
@@ -236,7 +245,7 @@ function InstitutionForm() {
         <input type="checkbox" name="privacyAccepted" value="yes" required />
         <span>{institutionPrivacyNotice} See our <a href="/privacy-policy">Privacy Policy</a>.</span>
       </label>
-      <Status status={status} />
+      <Status status={status} message={message} />
       <button type="submit" className="btn btn-dark consult-submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending…' : FORMS.institution.submit} <ArrowRight size={16} />
       </button>
