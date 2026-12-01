@@ -118,6 +118,8 @@ if (!$sent) {
     respond(502, ['ok' => false, 'error' => 'Your enquiry could not be delivered. Please try again later.']);
 }
 
+record_enquiry($ip, $config['rate_limit']);
+
 /* ---------- Acknowledge the enquirer ---------- */
 if (!empty($config['send_acknowledgement'])) {
     $greeting = $type === 'student' ? $clean['fullName'] : $clean['contactName'];
@@ -201,18 +203,31 @@ function header_safe(string $s): string
     return trim(str_replace(["\r", "\n"], ' ', $s));
 }
 
+/* Recent delivered enquiries from this visitor (by IP), within the time window. */
+function rate_file(string $ip): string
+{
+    return sys_get_temp_dir() . '/gi-enquiry-' . hash('sha256', $ip);
+}
+
+function recent_enquiries(string $ip, array $limit): array
+{
+    $file = rate_file($ip);
+    $since = time() - $limit['per_seconds'];
+    $times = is_file($file) ? (json_decode((string) file_get_contents($file), true) ?: []) : [];
+    return array_values(array_filter($times, fn($t) => is_int($t) && $t > $since));
+}
+
 function within_rate_limit(string $ip, array $limit): bool
 {
-    $file = sys_get_temp_dir() . '/gi-enquiry-' . hash('sha256', $ip);
-    $now = time();
-    $times = is_file($file) ? (json_decode((string) file_get_contents($file), true) ?: []) : [];
-    $times = array_values(array_filter($times, fn($t) => $t > $now - $limit['per_seconds']));
-    if (count($times) >= $limit['max']) {
-        return false;
-    }
-    $times[] = $now;
-    file_put_contents($file, json_encode($times), LOCK_EX);
-    return true;
+    return count(recent_enquiries($ip, $limit)) < $limit['max'];
+}
+
+/* Only delivered enquiries count, so a visitor correcting a mistake is not penalised. */
+function record_enquiry(string $ip, array $limit): void
+{
+    $times = recent_enquiries($ip, $limit);
+    $times[] = time();
+    file_put_contents(rate_file($ip), json_encode($times), LOCK_EX);
 }
 
 function write_log(string $path, array $entry): void
