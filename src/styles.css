@@ -1721,7 +1721,7 @@ a.ss-card:hover .tile-icon { background: var(--purple); }
     margin: 0 calc(var(--gutter) * -1); padding: 4px var(--gutter) 16px; scroll-padding-left: var(--gutter);
   }
   .dest-grid::-webkit-scrollbar { display: none; }
-  .dest-grid > * { flex: 0 0 80%; min-width: 0; scroll-snap-align: start; }
+  .dest-grid > .dest-card { flex: 0 0 80%; width: 80%; min-width: 0; scroll-snap-align: start; }
 }
 
 /* Keep the closing panel clear of a full-width dark section above it */
