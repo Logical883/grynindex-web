@@ -8,7 +8,7 @@ import { img } from './data'
 export const about = {
   team: [
     { name: 'Onyilimba Chibuzor', role: 'Co-Founder and COO', photo: 'Mr.-Chibuzor1.jpg', emails: ['Chibuzor@grynindexedu.com'] },
-    { name: 'Kwaku Ampratwum Djarbeng', role: 'Director (Gryn Index Ghana)', photo: 'Kwaku-Ampratwum-Djarbeng.jpg', emails: ['kwaku@grynindexedu.com'] },
+    { name: 'Kwaku Ampratwum Djarbeng', role: 'Director (Gryn Index Ghana)', photo: 'kwaku-djarbeng.webp', emails: ['kwaku@grynindexedu.com'] },
     { name: 'Toluwalope Bamidele', role: 'Loughborough University In-Country Manager – West Africa Global Engagement', photo: 'Toluwalope-Bamidele.jpg', emails: [] },
     { name: 'Osagie Charles', role: 'Branch Manager', photo: 'Osagie-Charles.jpg', emails: ['info@grynindexedu.com', 'admission@grynindexedu.com'] },
     { name: 'Bankole Glory', role: 'Human Resource Officer', photo: 'Bankole-1.jpg', emails: ['hr@grynindexedu.com'] },
