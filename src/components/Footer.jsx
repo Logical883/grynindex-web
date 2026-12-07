@@ -1,7 +1,7 @@
 import { ArrowUp } from 'lucide-react'
 import { socials, img, sec } from '../data'
 import { legalLinks } from '../legal'
-import { footerText, TAGLINE, disclaimer, PRESENCE } from '../content'
+import { footerText, TAGLINE, disclaimer, PRESENCE, navGroups, portalLinks } from '../content'
 
 const paths = {
   TikTok: 'M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z',
@@ -16,18 +16,11 @@ export function SocialIcon({ name }) {
 }
 
 const columns = [
-  { title: 'For Students', links: [
-    ['Study Destinations', '/destinations'], ['Education Counselling', '/students#education-counselling'], ['Admissions Support', '/students#admissions-support'],
-    ['Scholarships and Financial Planning', '/students#scholarships'], ['Student Visa Support', '/students#visa-support'], ['Accommodation', '/accommodation'],
-  ] },
-  { title: 'For Institutions', links: [
-    ['International Student Recruitment', '/institutions/student-recruitment'], ['In-Country Representation', '/institutions/in-country-representation'],
-    ['Recruitment Quality Assurance', '/institutions/recruitment-quality'], ['Education Marketing and Events', '/institutions/education-marketing'],
-    ['Market Intelligence', '/institutions/market-intelligence'], ['Partner With Us', '/partner-with-us'],
-  ] },
+  ...navGroups.slice(0, 2).map((g) => ({ title: g.label, links: g.links.map((l) => [l.label, l.href]) })),
   { title: 'Our Organisation', links: [
     ['About Gryn Index', '/about'], ['Our Leadership', '/about#leadership'], ['Our Offices', '/about#regional-presence'],
-    ['Events', '/events'], ['Insights', '/insights'], ['Contact Us', '/contact'],
+    ['Careers', '/careers'], ['Events', '/events'], ['Insights', '/insights'], ['Contact Us', '/contact'],
+    ...portalLinks.map((p) => [p.label, p.href]),
   ] },
 ]
 

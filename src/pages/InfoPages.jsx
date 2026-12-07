@@ -1,15 +1,16 @@
-import { useState } from 'react'
 import { motion } from 'motion/react'
 import { ArrowRight, ArrowUpRight, CalendarDays, MapPin, Users } from 'lucide-react'
 import {
-  eventsSection, pastEvents, upcomingEvents, insights, insightGroups, complianceContent, destinationsSection, photo,
+  eventsSection, pastEvents, upcomingEvents, complianceContent, destinationsSection, photo,
 } from '../content'
 import { socials } from '../data'
 import { legalLinks } from '../legal'
 import { Reveal, SplitText, Magnetic } from '../components/fx'
-import { CTA, Eyebrow, EventCard, InsightCard, DestinationCards } from '../components/Sections'
+import { CTA, Eyebrow, EventCard, DestinationCards, StudentTools } from '../components/Sections'
 import { ProgrammeFinder } from '../components/FeaturedProgrammes'
 import PageHero from '../components/PageHero'
+import EventRegistration from '../components/EventRegistration'
+import { eventWhen } from '../dates'
 
 const ease = [0.22, 1, 0.36, 1]
 
@@ -50,6 +51,7 @@ export function EventsPage() {
             </div>
           </Reveal>
         )}
+        <p id="registration" className="event-howto">To register, open an upcoming event and complete its registration form. You will receive a confirmation by email.</p>
       </section>
 
       <section id="past" className="section events">
@@ -73,6 +75,7 @@ export function EventsPage() {
 
 /* ---------- /events/<slug> ---------- */
 export function EventPage({ event: e }) {
+  const upcoming = upcomingEvents.includes(e)
   return (
     <>
       <PageHero
@@ -82,12 +85,14 @@ export function EventPage({ event: e }) {
         lede={e.text}
         aside={<img src={e.cover} alt="" />}
       >
-        <span className="hero-meta"><MapPin size={15} /> {e.city}</span>
-        {e.date && <span className="hero-meta"><CalendarDays size={15} /> {e.date}</span>}
-        {e.institutions && <span className="hero-meta"><Users size={15} /> {e.institutions.join(', ')}</span>}
+        <span className="hero-meta"><MapPin size={15} /> {e.online ? 'Online' : [e.venue, e.city].filter(Boolean).join(', ')}</span>
+        {e.start && <span className="hero-meta"><CalendarDays size={15} /> {eventWhen(e)}</span>}
+        {e.organisations?.length > 0 && <span className="hero-meta"><Users size={15} /> {e.organisations.join(', ')}</span>}
       </PageHero>
 
-      <section className="section container">
+      {upcoming && <EventRegistration event={e} />}
+
+      {e.gallery?.length > 0 && <section className="section container">
         <div className="section-head">
           <div>
             <Eyebrow>Photographs</Eyebrow>
@@ -103,64 +108,18 @@ export function EventPage({ event: e }) {
             </motion.figure>
           ))}
         </div>
-      </section>
+      </section>}
 
       <section className="section container other-inst">
         <div className="section-head">
           <div>
             <Eyebrow>More events</Eyebrow>
-            <SplitText className="display" text="Other past events" />
+            <SplitText className="display" text={upcoming ? 'Past events' : 'Other past events'} />
           </div>
         </div>
         <div className="event-grid">
           {pastEvents.filter((x) => x.slug !== e.slug).map((x) => <EventCard key={x.slug} e={x} />)}
         </div>
-      </section>
-      <CTA />
-    </>
-  )
-}
-
-/* ---------- /insights ---------- */
-function initialTopic() {
-  const t = new URLSearchParams(window.location.search).get('topic')
-  return insightGroups.some((g) => g.id === t) ? t : 'all'
-}
-
-export function InsightsPage() {
-  const [topic, setTopic] = useState(initialTopic)
-  const cats = insights.categories.filter((c) => topic === 'all' || c.group === topic).map((c) => c.id)
-  const list = insights.articles.filter((a) => cats.includes(a.category))
-  const choose = (id) => {
-    setTopic(id)
-    window.history.replaceState(null, '', id === 'all' ? '/insights' : `/insights?topic=${id}`)
-  }
-  return (
-    <>
-      <PageHero
-        crumbs={[['Home', '/'], ['Insights & Resources', '/insights']]}
-        eyebrow={insights.label}
-        lines={['Understanding an Evolving', 'Education Landscape.']}
-        lede={insights.body}
-      />
-      <section className="section container">
-        <div className="pg-filters insight-filters" role="group" aria-label="Filter by topic">
-          {[{ id: 'all', title: 'All topics' }, ...insightGroups].map((g) => (
-            <button key={g.id} type="button" className={topic === g.id ? 'on' : ''} aria-pressed={topic === g.id} onClick={() => choose(g.id)}>
-              {topic === g.id && <motion.span layoutId="insight-pill" className="pg-pill" transition={{ duration: 0.35, ease }} />}
-              <span className="pg-label">{g.title}</span>
-            </button>
-          ))}
-        </div>
-        <ul className="insight-cats">
-          {insights.categories.filter((c) => cats.includes(c.id)).map((c) => <li key={c.id}>{c.title}</li>)}
-        </ul>
-        {list.length ? (
-          <div className="insight-grid">{list.map((a) => <InsightCard key={a.title} a={a} />)}</div>
-        ) : (
-          <p className="empty-note">Articles on this topic are being prepared.</p>
-        )}
-        <p className="pg-disclaimer">Our first articles are being written and reviewed. Each will be published with its author, publication date and sources.</p>
       </section>
       <CTA />
     </>
@@ -221,10 +180,12 @@ export function DestinationsIndex() {
         <Magnetic>
           <a href="/contact#student-enquiry" className="btn-journey"><span className="arrow-disc"><ArrowRight size={16} /></span>Speak With an Education Counsellor</a>
         </Magnetic>
+        <a href="/compare-destinations" className="link-underline light">Compare destinations</a>
       </PageHero>
       <section className="section container">
         <DestinationCards />
       </section>
+      <StudentTools />
       <ProgrammeFinder
         eyebrow="UK and Canada"
         title="Explore Featured Programmes"

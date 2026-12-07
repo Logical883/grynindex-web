@@ -1,0 +1,114 @@
+[
+  {
+    "slug": "uk",
+    "name": "United Kingdom",
+    "qualifications": "Bachelor’s, taught master’s, research and doctoral degrees, and professional programmes.",
+    "tuition": "Our featured master’s programmes list fees from £17,000 to £31,750.",
+    "living": "For visa purposes: £1,203 a month outside London or £1,570 a month in London, for up to 9 months.",
+    "duration": "Bachelor’s: three years, or commonly four in Scotland. Taught master’s: usually one year.",
+    "intakes": "September is the main intake. Many institutions also offer January and May.",
+    "admission": "Entry requirements are set by each institution and programme.",
+    "english": "Evidence of English may be required. Some institutions accept exemptions or alternative qualifications.",
+    "support": "Counselling, course selection, application support, financial planning, visa application preparation and pre-departure guidance.",
+    "sources": [
+      "https://www.gov.uk/student-visa/money"
+    ],
+    "reviewed": "7 December 2026"
+  },
+  {
+    "slug": "canada",
+    "name": "Canada",
+    "qualifications": "Programmes at universities, colleges and professional education institutions.",
+    "tuition": "Our featured master’s programmes list fees from CAD 42,750 to about CAD 57,235.",
+    "living": "For study permit purposes: CAD 23,448 a year for one student outside Quebec.",
+    "duration": "",
+    "intakes": "",
+    "admission": "Entry requirements are set by each institution and programme.",
+    "english": "Requirements vary by institution and programme.",
+    "support": "Counselling, course selection, application support, financial planning, visa application preparation and pre-departure guidance.",
+    "sources": [
+      "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html"
+    ],
+    "reviewed": "27 November 2026"
+  },
+  {
+    "slug": "australia",
+    "name": "Australia",
+    "qualifications": "Academic, vocational and research programmes.",
+    "tuition": "",
+    "living": "For visa purposes: AUD 29,710 a year for one student.",
+    "duration": "",
+    "intakes": "February and July are the main intakes.",
+    "admission": "Entry requirements are set by each institution and programme.",
+    "english": "Requirements vary by institution and programme.",
+    "support": "Counselling, course selection, application support, financial planning, visa application preparation and pre-departure guidance.",
+    "sources": [
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ],
+    "reviewed": "27 November 2026"
+  },
+  {
+    "slug": "europe",
+    "name": "Europe",
+    "qualifications": "Programmes vary by country, across a diverse range of disciplines.",
+    "tuition": "Varies by country and institution.",
+    "living": "Varies by country.",
+    "duration": "",
+    "intakes": "",
+    "admission": "Entry requirements are set by each institution and programme.",
+    "english": "Many programmes are taught entirely in English. Requirements vary by institution, qualification and country.",
+    "support": "Counselling, course selection, application support, financial planning, visa application preparation and pre-departure guidance.",
+    "sources": [
+      "https://education.ec.europa.eu/study-in-europe"
+    ],
+    "reviewed": "27 November 2026"
+  },
+  {
+    "slug": "usa",
+    "name": "United States",
+    "qualifications": "Programmes at universities, liberal arts colleges, community colleges and specialist institutions.",
+    "tuition": "",
+    "living": "",
+    "duration": "",
+    "intakes": "",
+    "admission": "Entry requirements are set by each institution and programme.",
+    "english": "Requirements vary by institution and programme.",
+    "support": "Counselling, course selection, application support, financial planning, visa application preparation and pre-departure guidance.",
+    "sources": [
+      "https://educationusa.state.gov/"
+    ],
+    "reviewed": "27 November 2026"
+  },
+  {
+    "slug": "ireland",
+    "name": "Ireland",
+    "qualifications": "Programmes at universities, technological universities and specialist institutions.",
+    "tuition": "",
+    "living": "For visa purposes: at least €10,000 for a one-year programme.",
+    "duration": "",
+    "intakes": "September is the main intake. January may be available at selected institutions.",
+    "admission": "Entry requirements are set by each institution and programme.",
+    "english": "Requirements vary by institution and programme.",
+    "support": "Counselling, course selection, application support, financial planning, visa application preparation and pre-departure guidance.",
+    "sources": [
+      "https://www.irishimmigration.ie/"
+    ],
+    "reviewed": "27 November 2026"
+  },
+  {
+    "slug": "new-zealand",
+    "name": "New Zealand",
+    "qualifications": "University qualifications, including research-focused programmes.",
+    "tuition": "",
+    "living": "For visa purposes: NZD 20,000 for each year of study.",
+    "duration": "",
+    "intakes": "February and July are the main intakes, with others at selected institutions.",
+    "admission": "Entry requirements are set by each institution and programme.",
+    "english": "Requirements vary by institution and programme.",
+    "support": "Counselling, course selection, application support, financial planning, visa application preparation and pre-departure guidance.",
+    "sources": [
+      "https://www.immigration.govt.nz/"
+    ],
+    "reviewed": "27 November 2026"
+  }
+]

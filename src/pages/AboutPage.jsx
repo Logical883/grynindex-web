@@ -24,6 +24,8 @@ function Team() {
               <div className="team-body">
                 <h3>{m.name}</h3>
                 {m.role && <p className="team-role">{m.role}</p>}
+                {m.bio && <p className="team-bio">{m.bio}</p>}
+                {m.responsibilities && <p className="team-bio"><strong>Responsible for:</strong> {m.responsibilities}</p>}
                 {m.emails.map((e) => (
                   <a key={e} className="team-email" href={`mailto:${e}`}><Mail size={14} /> {e}</a>
                 ))}

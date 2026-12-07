@@ -1,3 +1,4 @@
+import { flushSync } from 'react-dom'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { motion, useInView, useMotionValue, useSpring, animate, useReducedMotion } from 'motion/react'
 
@@ -7,13 +8,16 @@ const ease = [0.22, 1, 0.36, 1]
 // on touch screens a tap would make the element jump.
 const canHover = typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
+// With reduced motion, content is simply there: nothing waits for scrolling.
+const still = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 /* Fade/slide in once when scrolled into view. */
 export function Reveal({ children, delay = 0, y = 40, className, as = 'div', ...rest }) {
   const Tag = motion[as]
   return (
     <Tag
       className={className}
-      initial={{ opacity: 0, y }}
+      initial={still ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10% 0px' }}
       transition={{ duration: 0.9, ease, delay }}
@@ -31,7 +35,7 @@ export function SplitText({ text, className, delay = 0, as = 'h2', stagger = 0.0
   return (
     <Tag
       className={className}
-      initial="hidden"
+      initial={still ? 'show' : 'hidden'}
       whileInView="show"
       viewport={{ once: true, margin: '-10% 0px' }}
       transition={{ staggerChildren: stagger, delayChildren: delay }}
@@ -58,9 +62,14 @@ export function SplitText({ text, className, delay = 0, as = 'h2', stagger = 0.0
 export function Counter({ value, suffix = '' }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-10% 0px' })
-  const [n, setN] = useState(0)
+  const [n, setN] = useState(still ? value : 0)
   useEffect(() => {
-    if (!inView) return
+    const finish = () => flushSync(() => setN(value))
+    window.addEventListener('beforeprint', finish)
+    return () => window.removeEventListener('beforeprint', finish)
+  }, [value])
+  useEffect(() => {
+    if (!inView || still) return
     const c = animate(0, value, { duration: 2, ease, onUpdate: (v) => setN(Math.round(v)) })
     return () => c.stop()
   }, [inView, value])

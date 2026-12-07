@@ -4,9 +4,11 @@ import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, ExternalLink, Glob
 import { destinationPages, pathwayPartnersImage, INFO_REVIEWED } from '../destinationsData'
 import Flag from '../components/Flag'
 import { COUNTRY_FLAG } from '../countryFlags'
-import { studentServices } from '../content'
+import { comparison } from 'virtual:content'
+import { COMPARE_ROWS } from '../compareRows'
+import { approach, studentServices } from '../content'
 import { Reveal, SplitText, Magnetic } from '../components/fx'
-import { CTA } from '../components/Sections'
+import { CTA, StudentTools } from '../components/Sections'
 import { scrollToId } from '../scroll'
 import { partnerSchools } from '../partnerSchools'
 import FeaturedProgrammes from '../components/FeaturedProgrammes'
@@ -57,7 +59,7 @@ function DestHero({ d }) {
             <div className="page-hero-copy">
               <motion.nav className="crumbs" aria-label="Breadcrumb" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
                 <a href="/">Home</a><ChevronRight size={14} />
-                <a href="/#destinations">Study Locations</a><ChevronRight size={14} />
+                <a href="/destinations">Study Destinations</a><ChevronRight size={14} />
                 <span aria-current="page">{d.name}</span>
               </motion.nav>
               <motion.p className="eyebrow light" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05, duration: 0.8, ease }}>
@@ -364,6 +366,54 @@ function Partners({ d }) {
   )
 }
 
+/* ---------- Planning: the comparison data for this destination ---------- */
+function Planning({ d }) {
+  const c = comparison.find((x) => x.slug === d.slug)
+  if (!c) return null
+  return (
+    <section id="planning" className="section container">
+      <div className="section-head">
+        <div>
+          <p className="eyebrow">Plan your studies</p>
+          <SplitText className="display" text={`Studying in ${place(d)}: what to consider`} />
+        </div>
+        <Reveal as="p" className="lede" delay={0.1}>General information for planning. Requirements depend on the institution, programme and your circumstances.</Reveal>
+      </div>
+      <dl className="plan-list">
+        {COMPARE_ROWS.filter(([k]) => c[k]).map(([k, label]) => <div key={k}><dt>{label}</dt><dd>{c[k]}</dd></div>)}
+      </dl>
+      <a href={`/compare-destinations?with=${d.slug}`} className="link-arrow plan-compare">Compare with other destinations <ArrowRight size={15} /></a>
+    </section>
+  )
+}
+
+function ApplicationSteps() {
+  return (
+    <section id="application-process" className="section container other-inst">
+      <div className="section-head">
+        <div>
+          <p className="eyebrow">Application process</p>
+          <SplitText className="display" text="How we support your application" />
+        </div>
+      </div>
+      <ol className="apply-steps">
+        {approach.steps.map((x, i) => <li key={x.title}><span className="help-num">{String(i + 1).padStart(2, '0')}</span><h3>{x.title}</h3><p>{x.text}</p></li>)}
+      </ol>
+    </section>
+  )
+}
+
+/* Questions and answers approved by management: faqs: [{ q, a }] in destinationsData.js. */
+function Faqs({ d }) {
+  if (!d.faqs?.length) return null
+  return (
+    <section id="faqs" className="section container other-inst">
+      <div className="section-head"><div><p className="eyebrow">Frequently asked questions</p><SplitText className="display" text={`Studying in ${place(d)}`} /></div></div>
+      <div className="vacancies">{d.faqs.map((f) => <details key={f.q}><summary><strong>{f.q}</strong></summary><p>{f.a}</p></details>)}</div>
+    </section>
+  )
+}
+
 /* ---------- How we help ---------- */
 function HowWeHelp({ d }) {
   return (
@@ -430,6 +480,7 @@ export default function DestinationPage({ destination: d }) {
       <DestHero d={d} />
       {d.facts.length > 0 && <Facts d={d} />}
       <Countries d={d} />
+      <Planning d={d} />
       {hasProgrammes(d.slug) && (
         <FeaturedProgrammes
           country={d.slug}
@@ -439,6 +490,9 @@ export default function DestinationPage({ destination: d }) {
         />
       )}
       <Partners d={d} />
+      <ApplicationSteps />
+      <Faqs d={d} />
+      <StudentTools />
       <HowWeHelp d={d} />
       <OtherDestinations d={d} />
       <p className="container dest-reviewed">

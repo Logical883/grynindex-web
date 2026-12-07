@@ -1,6 +1,10 @@
-# GrynIndex — website redesign
+# Gryn Index website
 
-A modern redesign of the [grynindexedu.com](https://grynindexedu.com/) home page, built with React and Vite. The copy and images are the company's own; only the UI is new.
+The website at [grynindexedu.com](https://grynindexedu.com/), built with React and Vite.
+
+- [docs/editing-content.md](docs/editing-content.md): how to add and change content
+- [docs/crm-integration.md](docs/crm-integration.md): how submissions reach the CRM
+- [docs/requirements-status.md](docs/requirements-status.md): the review of 7 December 2026, requirement by requirement
 
 ## Stack
 
@@ -20,7 +24,10 @@ npm run dev
 
 | Path | What |
 | --- | --- |
-| `src/content.js` | Copy from the 1 Dec 2026 revision brief: hero, pathways, student and institutional services, approach, why, events, testimonials, insights, about, offices, compliance, navigation |
+| `content/` | Articles, case studies, resources, events, vacancies, testimonials, comparison and planner figures, portal links |
+| `scripts/content-plugin.js` | Checks `content/` and gives the site its published items only |
+| `scripts/pages-plugin.js` | Writes one HTML file per page with its own title and tags, `404.html`, `sitemap.xml` and `robots.txt` |
+| `src/content.js` | Hero, pathways, student and institutional services, approach, why, events, testimonials, insights, about, offices, compliance, navigation |
 | `src/data.js` | Shared helpers (`path`, `sec`, `img`) and social links |
 | `src/seo.js` | Per-page title, description, canonical and social tags; `noindex` unless `VITE_ALLOW_INDEXING=true` |
 | `src/components/Nav.jsx`, `MobileMenu.jsx` | Six dropdown groups (For Students, For Institutions, About Us, Insights & Resources, Events, Contact Us) and Get Started |
@@ -29,14 +36,19 @@ npm run dev
 | `src/components/PageHero.jsx`, `Offices.jsx` | Shared inner-page header and regional office cards |
 | `src/pages/StudentsPage.jsx` | `/students`: six student services with detail lists from `src/servicesData.js` |
 | `src/pages/InstitutionsPage.jsx` | `/institutions` landing page and `/institutions/<slug>` service pages |
-| `src/pages/InfoPages.jsx` | `/events`, `/events/<slug>`, `/insights`, `/compliance`, `/destinations` |
-| `src/pages/ContactPage.jsx` | `/contact` and `/partner-with-us`: separate student and institutional enquiry forms |
+| `src/pages/InfoPages.jsx` | `/events`, `/events/<slug>`, `/compliance`, `/destinations` |
+| `src/pages/LibraryPages.jsx` | `/insights`, `/case-studies`, `/resources`, `/student-resources`, `/careers` |
+| `src/pages/BudgetPlannerPage.jsx`, `ReadinessPage.jsx`, `ComparePage.jsx` | `/budget-planner`, `/readiness-assessment`, `/compare-destinations` |
+| `src/enquiry.js`, `src/components/form.jsx` | Shared by every form |
+| `src/analytics.js`, `src/components/ConsentBanner.jsx` | Optional Google Analytics 4, loaded only after consent |
+| `src/pages/ContactPage.jsx` | `/contact` and `/partner-with-us`: student, institutional and general (including agent) forms |
 | `src/pages/DestinationPage.jsx`, `src/destinationsData.js`, `src/partnerSchools.js` | `/destinations/:slug` |
 | `src/programmes.js`, `src/components/FeaturedProgrammes.jsx` | Featured master's programmes and the programme finder |
 | `src/pages/AboutPage.jsx`, `AccommodationPage.jsx`, `src/aboutData.js` | `/about` (team list in `aboutData.js`) and `/accommodation` |
 | `src/legal.js` | Legal links, disclaimer, privacy notices |
 | `src/components/fx.jsx` | Reveal, split text, magnetic, tilt, cursor |
-| `server/enquiry.php`, `server/config.sample.php` | cPanel (PHP) endpoint for both enquiry forms |
+| `server/enquiry.php`, `lib.php`, `config.sample.php` | cPanel (PHP) endpoint for every form |
+| `server/crm-retry.php` | Cron job: resends submissions the CRM missed and deletes old backup copies |
 | `public/.htaccess` | Apache rules for cPanel hosting (HTTPS, no www, page routes, 404) |
 | `scripts/package-cpanel.sh` | `npm run package:cpanel`: builds the upload zip for `public_html` |
 | `public/images/photos/` | Web-sized copies of the client's event photos. The raw drop in `public/assets/` is git-ignored (about 400 MB) |
@@ -44,9 +56,9 @@ npm run dev
 ## Deploying to cPanel (grynindexedu.com)
 
 The site and the enquiry endpoint are both hosted on cPanel, in `public_html` of grynindexedu.com.
-Both forms email `no-reply@grynindexedu.com` (check it in cPanel > Email Accounts > Check Email).
+Every form emails `no-reply@grynindexedu.com` (check it in cPanel > Email Accounts > Check Email).
 
-1. **Build the package:** `npm run package:cpanel`. This creates `deploy/grynindex-public_html.zip` (about 8 MB): the built site, `.htaccess`, `404.html`, `api/enquiry.php` and `api/config.sample.php`. `.env.production` sets the endpoint to `https://grynindexedu.com/api/enquiry.php` and allows search indexing.
+1. **Build the package:** `npm run package:cpanel`. This creates `deploy/grynindex-public_html.zip` (about 8 MB): the built site, `.htaccess`, `404.html` and the `api/` files. `.env.production` sets the endpoint to `https://grynindexedu.com/api/enquiry.php` and allows search indexing.
 2. **Back up the current site first:** `public_html` holds the current live site. In File Manager, select everything in `public_html` and *Compress* it (or download a backup from *Backup*).
 3. **Clear and upload:** move the old files out of `public_html` (into a folder outside it, e.g. `old-site/`), upload the zip into `public_html` and *Extract* it. Turn on *Show Hidden Files* in File Manager settings to see `.htaccess`.
 4. **Create the settings file:** in `public_html/api/`, copy `config.sample.php` to `config.php`, edit it and type the `no-reply@grynindexedu.com` mailbox password in `smtp > password`. Check the SMTP host and port against *Email Accounts > no-reply > Connect Devices* (Outgoing Server, SSL/TLS settings). The password lives only on the server, never in git.
@@ -67,6 +79,16 @@ One-time setup:
 
 The first run uploads every file; later runs only send changes. The manual zip (`npm run package:cpanel`) still works as a fallback.
 
+## Analytics
+
+Analytics is off until `VITE_GA_ID=G-XXXXXXXXXX` (a free Google Analytics 4 property owned by Gryn Index) is added to `.env.production`. The ID is public, not a secret. Visitors are then asked for consent, and nothing loads if they decline. Besides page views, the site records submissions by form type, resource downloads, and use of the planner, questionnaire and comparison. No personal details are sent.
+
+## Backup and recovery
+
+- **Site and content:** the repository is the master copy. To undo a release, revert the commit on `master` and push.
+- **Only on the server:** `public_html/api/config.php` (settings and mailbox password) and the `enquiries/` folder next to `public_html`. Include both in a regular cPanel backup and store it securely, because it holds personal data and a password.
+- **New server:** follow *Deploying to cPanel*, restore `config.php`, recreate the FTP account and GitHub secrets, then add the cron job from [docs/crm-integration.md](docs/crm-integration.md).
+
 ## Brand tokens
 
 | Token | Hex |
@@ -77,20 +99,7 @@ The first run uploads every file; later runs only send changes. The manual zip (
 | Coral (accent) | `#FB7751` |
 | Font | Plus Jakarta Sans |
 
-## Status (revision of 1 December 2026)
-
-Built from the brief: hero, navigation, who we are, the two pathways, student services, the Gryn Index approach (8 steps), study destinations (UK, Canada, Australia, Europe), why Gryn Index, events (upcoming and past, with a page per past event), student experiences, institutional engagement, insights (planned articles marked "In preparation"), closing section, footer, About (who we are, vision and mission, values, leadership, regional presence), Compliance and Standards, institutional services landing page plus five service pages, separate student and institutional forms, per-page SEO tags.
-
-Waiting on Gryn Index (next phase):
-- **Enquiry forms**: ready for cPanel (see *Deploying to cPanel*). Needs the no-reply mailbox password typed into `config.php` on the server.
-- **Offices**: verified address, phone, email and opening hours for the Ghana and Australia offices (only Ikeja is published) — `offices` in `src/content.js`.
-- **Leadership**: approved biographies and official positions; the page shows the existing team list.
-- **Events**: dates, participating institutions and registration details for each past event (titles describe the photos: Lagos and Abuja information sessions, Abuja alumni evening, Covenant University fair; please confirm). Photos show Loughborough University branding; confirm this may be shown. No upcoming events are listed.
-- **Testimonials**: Oluwabunmi Ogunnubi's destination, institution, programme and photo, with permission; confirm Kelechi Ndudi Okoro's is still approved.
-- **Insights**: the six articles (author, date, sources) and a content management system for staff.
-- **Destination pages**: restructure to the brief's list (education system, qualification levels, admission requirements, fees and living costs, scholarships, visa considerations, timelines, FAQs, last-reviewed date) with verified figures.
-- **Legal**: the full approved policies (routes still show placeholders).
-- **Technical**: analytics and consent, production domain, sitemap and robots.txt, CMS, and making content visible if scroll animations fail.
+## Decisions to keep
 
 Kept at the client's request (the brief asks for management approval of figures): the home statistics row (900+, 2,000+, 100%, 10 offices, 11 destinations) and the About page's "over 300 successful student travels". All eight destinations stay in the menus and on the home page; the student form keeps the consultation method field.
 

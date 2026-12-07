@@ -1,11 +1,13 @@
-// Copy from the client's "Website Revision and Content Update" brief (1 December 2026).
+// Copy from the client's briefs of 1 December 2026 and 7 December 2026 ("review web").
+// Events, testimonials, articles, case studies, resources and vacancies are files in content/.
 // Photos are optimised copies of the client's event photographs (public/images/photos).
 import {
   Compass, School, ClipboardCheck, Award, Stamp, BedDouble, Users, Building2, ShieldCheck,
   Megaphone, LineChart, Handshake, Ear, Scale, Globe, BadgeCheck, Route, HeartHandshake,
-  Eye, Target, Lightbulb, Sparkles, MessagesSquare, FileText, Search, Send, PlaneTakeoff, Repeat,
-  Lock, MessageSquareWarning, Landmark, UserCheck,
+  Eye, Target, Lightbulb, Sparkles, MessagesSquare, FileText, Search, Repeat, Lock,
+  MessageSquareWarning, Landmark,
 } from 'lucide-react'
+import { events, testimonials, portals } from 'virtual:content'
 
 export const photo = (name) => `/images/photos/${name}.webp`
 
@@ -85,11 +87,15 @@ export const studentServices = {
 }
 
 export const institutionPage = {
-  title: 'International Education Management & Institutional Partnerships',
-  heroTitle: 'Your Institutional Objectives. Our Regional Understanding.',
+  title: 'For institutions',
+  lines: ['Your Regional Education', 'Management Partner.'],
   text: [
-    'Africa represents a diverse and evolving international education market. Successfully engaging this market requires a clear understanding of student mobility, local education systems, affordability, recruitment behaviour and institutional expectations.',
-    'Gryn Index provides a regional partnership approach to international education recruitment, helping institutions engage prospective students, develop their market presence and manage recruitment activities with greater structure and accountability.',
+    'Building a sustainable presence in African education markets requires more than visibility and student recruitment campaigns.',
+    'It requires an understanding of local education systems, student aspirations, financial realities, institutional expectations and regional market dynamics.',
+  ],
+  intro: [
+    'Gryn Index brings these considerations together through structured recruitment, local engagement and institutional support.',
+    'We work with education institutions to develop recruitment and engagement approaches that reflect their objectives and the realities of the markets they serve.',
   ],
   cta: 'Discuss an Institutional Partnership',
   closing: {
@@ -101,87 +107,91 @@ export const institutionPage = {
 
 export const institutionServices = [
   {
-    slug: 'student-recruitment', icon: Users, title: 'International Student Recruitment', short: 'Engaging students whose profiles match your entry requirements.',
-    image: photo('fair-students'),
-    seo: { title: 'International Student Recruitment for Institutions | Gryn Index', description: 'Targeted student engagement, profiling, counselling, application coordination and offer conversion support for education institutions recruiting in Africa.' },
+    slug: 'student-recruitment', icon: Users, title: 'International Student Recruitment', short: 'Student suitability, informed counselling and structured assessment.',
+    image: photo('fair-students'), lines: ['Recruitment Built Around', 'Student Suitability.'],
+    seo: { title: 'International Student Recruitment for Institutions | Gryn Index', description: 'Regional student engagement, profiling, programme matching, application preparation and recruitment reporting for education institutions recruiting in Africa.' },
     body: [
-      'We support education institutions in identifying and engaging prospective students whose academic backgrounds, aspirations and circumstances align with institutional entry requirements and recruitment objectives.',
-      'Our approach emphasises student suitability, application quality, responsible counselling and effective recruitment management.',
+      'International student recruitment requires an understanding of academic suitability, financial preparedness, student aspirations and institutional expectations.',
+      'At Gryn Index, our recruitment approach begins with understanding the student before recommending an education opportunity.',
+      'Our objective is to support sustainable recruitment through informed counselling, structured student assessment, application preparation and responsible engagement.',
     ],
-    scopeLabel: 'Service scope',
-    scope: ['Targeted student engagement.', 'Student profiling and preliminary suitability assessment.', 'Education counselling.', 'Application coordination.', 'Offer conversion support.', 'Enrolment tracking and student transition support.'],
+    scope: ['Regional student engagement.', 'Student profiling and qualification.', 'Programme and institution matching.', 'Application preparation.', 'Recruitment quality review.', 'Student conversion support.', 'Recruitment performance reporting.'],
+    cta: 'Discuss Your Recruitment Objectives',
   },
   {
-    slug: 'in-country-representation', icon: Landmark, title: 'In-Country Representation', short: 'A consistent local presence built around your market priorities.',
-    image: photo('handshake'),
-    seo: { title: 'In-Country Representation in Africa | Gryn Index', description: 'Dedicated or shared institutional representation, local recruitment coordination, stakeholder engagement and performance reporting across African markets.' },
+    slug: 'in-country-representation', icon: Landmark, title: 'In-Country Representation', short: 'Locally coordinated representation built around your priorities.',
+    image: photo('handshake'), lines: ['Your Institutional Presence.', 'Locally Supported.'],
+    seo: { title: 'In-Country Representation in Africa | Gryn Index', description: 'Local representative coordination, stakeholder and school engagement, event participation and institutional activity reporting across African markets.' },
     body: [
-      'Establishing a meaningful presence in a new market requires consistent engagement and local operational understanding.',
-      'Gryn Index offers institutional representation arrangements designed around the specific recruitment and market development objectives of education institutions.',
+      'Establishing a meaningful presence in African education markets requires consistent engagement, local understanding and clearly defined operational responsibilities.',
+      'Gryn Index supports institutions seeking locally coordinated representation and engagement across our markets.',
+      'We can structure our representation arrangements around institutional objectives, regional priorities, and agreed operational requirements.',
     ],
-    scopeLabel: 'Proposed service scope',
-    scope: ['Dedicated or shared institutional representation.', 'Local recruitment coordination.', 'School and stakeholder engagement.', 'Institutional brand promotion.', 'Recruitment event coordination.', 'Regional operational support.', 'Performance reporting and review.'],
-    after: 'Representation arrangements can be developed according to the institution’s market priorities, operational requirements and agreed scope of engagement.',
+    scope: ['Local representative coordination.', 'Regional stakeholder engagement.', 'School and counsellor engagement.', 'Student information activities.', 'Education event participation.', 'Local operational support.', 'Institutional activity reporting.', 'Market feedback and observations.'],
+    cta: 'Explore Representation Opportunities',
   },
   {
-    slug: 'recruitment-quality', icon: ShieldCheck, title: 'Recruitment Quality Assurance', short: 'Suitability, documentation quality and transparent counselling.',
-    image: photo('meeting'),
-    seo: { title: 'Recruitment Quality Assurance | Gryn Index', description: 'Structured student profiling, application quality reviews, document completeness checks and recruitment performance reviews for education institutions.' },
+    slug: 'recruitment-quality', icon: ShieldCheck, title: 'Recruitment Quality Assurance', short: 'Suitability, documentation readiness and structured review.',
+    image: photo('meeting'), lines: ['Strengthening Recruitment Through', 'Responsible Processes.'],
+    seo: { title: 'Recruitment Quality Assurance | Gryn Index', description: 'Structured student profiling, application readiness assessment, documentation completeness review and recruitment quality reporting for education institutions.' },
     body: [
-      'Recruitment performance should not be measured by application volume alone.',
-      'We believe sustainable recruitment requires attention to student suitability, documentation quality, transparent counselling and alignment with institutional requirements.',
-      'Our recruitment quality approach is designed to support institutions in identifying application inconsistencies, improving submission quality and promoting responsible recruitment practices.',
+      'Recruitment quality is fundamental to sustainable institutional relationships.',
+      'Our approach emphasises understanding student circumstances, assessing suitability, improving documentation readiness, and identifying matters that require further review before applications progress.',
     ],
-    scopeLabel: 'Service scope',
-    scope: ['Structured student profiling.', 'Preliminary application quality reviews.', 'Supporting document completeness checks.', 'Identification and escalation of inconsistencies.', 'Recruitment process monitoring.', 'Recruitment performance reviews.'],
+    scope: ['Structured student profiling.', 'Application readiness assessment.', 'Documentation completeness review.', 'Information consistency checks.', 'Recruitment process monitoring.', 'Identification of concerns requiring escalation.', 'Corrective action support.', 'Recruitment quality reporting.'],
+    cta: 'Discuss Recruitment Quality Requirements',
   },
   {
-    slug: 'education-marketing', icon: Megaphone, title: 'Education Marketing and Events', short: 'Locally relevant engagement with students, parents and schools.',
-    image: photo('fair-booth'),
-    seo: { title: 'Education Marketing and Events in Africa | Gryn Index', description: 'Education fairs, institutional open days, school outreach, information sessions, webinars and targeted education marketing campaigns.' },
+    slug: 'education-marketing', icon: Megaphone, title: 'Education Marketing and Events', short: 'Locally relevant engagement that connects you with the right audiences.',
+    image: photo('fair-booth'), lines: ['Meaningful Engagement', 'Beyond Visibility.'],
+    seo: { title: 'Education Marketing and Events in Africa | Gryn Index', description: 'Education fairs, school outreach, student information sessions, webinars, counsellor engagement and targeted regional marketing.' },
     body: [
-      'Meaningful student engagement begins with understanding the audience.',
-      'We support institutions in communicating their education offerings through locally relevant engagement activities that connect prospective students, parents, schools and education stakeholders with institutional representatives.',
+      'Effective education marketing should connect institutions with relevant audiences and support informed student engagement.',
+      'Gryn Index seeks to deliver locally relevant marketing and engagement activities that reflect institutional objectives and regional market conditions.',
     ],
-    scopeLabel: 'Service scope',
-    scope: ['Education fairs and exhibitions.', 'Institutional open days.', 'School outreach.', 'Student information sessions.', 'Webinars and virtual engagement.', 'Targeted education marketing campaigns.'],
+    scope: ['Education fairs.', 'School outreach.', 'Student information sessions.', 'Webinars.', 'Institutional engagement campaigns.', 'Counsellor engagement.', 'Targeted regional marketing.', 'Campaign and event reporting.'],
+    cta: 'Plan Your Regional Engagement',
   },
   {
-    slug: 'market-intelligence', icon: LineChart, title: 'Market Intelligence and Advisory', short: 'Regional insight to support institutional decision-making.',
-    image: photo('lagos-room'),
-    seo: { title: 'African Education Market Intelligence | Gryn Index', description: 'Regional insight on student mobility, affordability, programme demand, recruitment conditions and market-entry considerations across Africa.' },
+    slug: 'market-intelligence', icon: LineChart, title: 'Market Intelligence', short: 'Regional observations that support institutional decision-making.',
+    image: photo('lagos-room'), lines: ['Understanding Markets. Informing', 'Institutional Decisions.'],
+    seo: { title: 'African Education Market Intelligence | Gryn Index', description: 'Student demand, destination preferences, affordability, education policy and regional market reports to inform institutional decisions in Africa.' },
     body: [
-      'African education markets are not uniform. Student motivations, financial capacity, destination preferences and recruitment conditions vary across countries and communities.',
-      'Gryn Index aims to support institutional decision-making through regional market understanding and the development of relevant education market insights.',
+      'African education markets are influenced by changing student aspirations, affordability considerations, institutional preferences, economic conditions and international education policies.',
+      'Gryn Index seeks to bring regional observations and structured recruitment insights together to support informed institutional decision-making.',
     ],
-    scopeLabel: 'Areas of focus',
-    scope: ['Student mobility and destination preferences.', 'Tuition affordability and financial considerations.', 'Emerging programme demand.', 'Recruitment challenges and opportunities.', 'Market-entry considerations.', 'Local education and stakeholder engagement.'],
+    scope: ['Student demand analysis.', 'Destination preference insights.', 'Affordability considerations.', 'Recruitment market observations.', 'Education policy monitoring.', 'Institutional opportunity identification.', 'Regional market reports.'],
+    cta: 'Explore Market Intelligence Services',
   },
   {
-    slug: 'partnership-development', icon: Handshake, title: 'Institutional Partnership Development', short: 'Collaboration beyond individual recruitment cycles.',
-    image: photo('team-banner'),
+    slug: 'partnership-development', icon: Handshake, title: 'Institutional Partnership Development', short: 'Regional relationships with shared objectives and clear responsibilities.',
+    image: photo('team-banner'), lines: ['Building Relationships', 'with Long-Term Purpose.'],
+    seo: { title: 'Institutional Partnership Development in Africa | Gryn Index', description: 'Partnership opportunity identification, stakeholder engagement, market entry discussions and partnership coordination for international education institutions.' },
     body: [
-      'We welcome opportunities to work with education institutions seeking to develop meaningful and sustainable relationships across Africa.',
-      'Our partnership approach encourages collaboration beyond individual recruitment cycles, with opportunities to explore institutional engagement, education pathways and long-term market development initiatives.',
+      'Sustainable education partnerships require shared objectives, clearly defined responsibilities and an understanding of the opportunities available within each market.',
+      'Gryn Index welcomes opportunities to support international education institutions in developing meaningful regional relationships and engagement models.',
     ],
+    scope: ['Partnership opportunity identification.', 'Regional stakeholder engagement.', 'Institutional relationship development.', 'Market entry discussions.', 'Partnership coordination.', 'Education engagement advisory.'],
+    cta: 'Initiate a Partnership Discussion',
   },
 ]
 export const institutionBySlug = Object.fromEntries(institutionServices.map((s) => [s.slug, s]))
 
 export const approach = {
   label: 'The Gryn Index approach',
-  title: 'Every Application Begins With Understanding.',
-  intro: 'We believe the quality of an international education journey begins long before an application is submitted. Our approach places understanding, suitability and informed decision-making at the centre of the recruitment process.',
-  closing: 'Our responsibility is not simply to help students submit applications. It is to help them approach international education with preparation, clarity and realistic expectations.',
+  title: 'Understanding the Student Before Recommending the Opportunity.',
+  intro: [
+    'At Gryn Index, we recognise that every student’s education journey is different.',
+    'Academic history, career aspirations, financial circumstances and personal objectives all influence the suitability of an international education opportunity.',
+  ],
+  closing: 'Our approach therefore begins with understanding the student before recommending a destination, institution or programme.',
   steps: [
-    { title: 'Understand', icon: Ear, text: 'We begin by understanding the student’s academic background, career aspirations, financial circumstances and education objectives.' },
-    { title: 'Assess', icon: Search, text: 'We assess the student’s profile against relevant course requirements, destination considerations and available education opportunities.' },
-    { title: 'Align', icon: Route, text: 'We help the student identify institutions and programmes that align with their academic abilities, ambitions and circumstances.' },
-    { title: 'Prepare', icon: FileText, text: 'We guide the student in preparing application documents and understanding the requirements associated with their chosen institution.' },
-    { title: 'Review', icon: ClipboardCheck, text: 'Applications undergo appropriate completeness and consistency reviews before submission. Identified concerns are addressed or escalated where necessary.' },
-    { title: 'Apply', icon: Send, text: 'We coordinate the application process, monitor progress and communicate relevant updates to the student.' },
-    { title: 'Transition', icon: PlaneTakeoff, text: 'Following an admission decision, we provide appropriate guidance on offer acceptance, visa application preparation, accommodation and pre-departure arrangements.' },
-    { title: 'Follow Through', icon: Repeat, text: 'We maintain appropriate communication during the student’s transition and use recruitment outcomes to inform continuous improvements in our processes.' },
+    { title: 'Understand', icon: Ear, text: 'Identify the student’s academic background, aspirations and personal circumstances.' },
+    { title: 'Assess', icon: Search, text: 'Consider academic suitability, financial preparedness and relevant institutional requirements.' },
+    { title: 'Guide', icon: Route, text: 'Help the student explore appropriate education opportunities and make informed decisions.' },
+    { title: 'Prepare', icon: FileText, text: 'Support the preparation of application information and relevant supporting documentation.' },
+    { title: 'Review', icon: ClipboardCheck, text: 'Identify outstanding requirements and improve application readiness through structured review.' },
+    { title: 'Support', icon: HeartHandshake, text: 'Provide appropriate guidance throughout the admission process and subsequent stages of the education journey.' },
   ],
 }
 
@@ -223,15 +233,15 @@ export const stats = [
 
 export const why = {
   label: 'Why Gryn Index',
-  title: 'Recruitment With Responsibility. Education With Purpose.',
+  title: 'Built on Understanding. Driven by Responsibility.',
   closing: 'At Gryn Index, success is not defined by the number of applications we submit alone. It is also defined by the quality of decisions we help students make and the relationships we build with education institutions.',
   points: [
-    { icon: UserCheck, title: 'We Understand the Individual', text: 'We recognise that no two students have identical circumstances. Our approach begins with understanding the individual, not immediately recommending an institution or destination.' },
-    { icon: Scale, title: 'We Value Suitability Over Popularity', text: 'The most popular destination or institution is not necessarily the most suitable. We help students consider opportunities in the context of their academic background, financial circumstances and career aspirations.' },
-    { icon: Globe, title: 'We Bring Regional Understanding', text: 'Our presence across Nigeria, Ghana and Australia provides a foundation for understanding the relationship between African student aspirations and international education opportunities.' },
-    { icon: BadgeCheck, title: 'We Prioritise Recruitment Quality', text: 'We believe that responsible recruitment requires structured processes, appropriate documentation, transparent communication and attention to institutional requirements.' },
-    { icon: PlaneTakeoff, title: 'We Think Beyond Admission', text: 'An admission offer is one milestone in a much longer journey. We encourage students to consider their preparation, financial commitments, transition and long-term education objectives.' },
-    { icon: HeartHandshake, title: 'We Build Relationships', text: 'Our approach to institutional engagement centres on collaboration, accountability, and sustainable relationships rather than short-term recruitment transactions.' },
+    { icon: Globe, title: 'Regional understanding', text: 'Our presence across Nigeria, Ghana and Australia provides a foundation for understanding the relationship between African student aspirations and international education opportunities.' },
+    { icon: BadgeCheck, title: 'Quality-led recruitment', text: 'We believe that responsible recruitment requires structured processes, appropriate documentation, transparent communication and attention to institutional requirements.' },
+    { icon: Scale, title: 'Informed student decision-making', text: 'The most popular destination or institution is not necessarily the most suitable. We help students consider opportunities in the context of their academic background, financial circumstances and career aspirations.' },
+    { icon: Building2, title: 'Institutional accountability', text: 'We seek to maintain transparent and responsible working relationships with education institutions and other authorised recruitment stakeholders.' },
+    { icon: Repeat, title: 'Continuous improvement', text: 'We are committed to strengthening our processes, developing our people and adopting appropriate technology to improve the quality and effectiveness of our services.' },
+    { icon: HeartHandshake, title: 'Responsible engagement', text: 'Our engagement centres on collaboration, accountability and sustainable relationships rather than short-term recruitment transactions.' },
   ],
 }
 
@@ -244,42 +254,16 @@ export const eventsSection = {
   ],
 }
 
-// Past events, from the client's event photographs. Titles describe the photos;
-// dates and participating institutions are to be confirmed by Gryn Index (see README).
-const gallery = (folder) => Array.from({ length: 8 }, (_, i) => `/images/photos/${folder}/${String(i + 1).padStart(2, '0')}.webp`)
-export const pastEvents = [
-  { slug: 'lagos-information-session', title: 'Student Information Session', city: 'Lagos, Nigeria', type: 'Information session', cover: photo('lagos-room'), gallery: gallery('lagos'),
-    text: 'Prospective students and families met university representatives and Gryn Index counsellors to learn about study options, entry requirements and the application process.' },
-  { slug: 'abuja-information-session', title: 'Student Information Session', city: 'Abuja, Nigeria', type: 'Information session', cover: photo('abuja-speaker'), gallery: gallery('abuja'),
-    text: 'A presentation and question-and-answer session where students explored programmes, campus life and the steps involved in applying.' },
-  { slug: 'abuja-networking-evening', title: 'Alumni and Stakeholder Evening', city: 'Abuja, Nigeria', type: 'Networking evening', cover: photo('abuja-audience'), gallery: gallery('abuja-evening'),
-    text: 'An evening bringing together alumni, parents, education stakeholders and institutional representatives for conversations about international education.' },
-  { slug: 'covenant-university-fair', title: 'Education Fair at Covenant University', city: 'Ota, Nigeria', type: 'Education fair', cover: photo('fair-booth'), gallery: gallery('covenant'),
-    text: 'Gryn Index counsellors met students at an on-campus education fair, answering questions about postgraduate study abroad and course options.' },
-]
-export const upcomingEvents = []
+// Events live in content/events. An event with a start date in the future is upcoming;
+// everything else is listed as a past event.
+const now = Date.now()
+const isUpcoming = (e) => !!e.start && new Date(e.end || e.start).getTime() > now
+export const upcomingEvents = events.filter(isUpcoming).sort((a, b) => a.start.localeCompare(b.start))
+export const pastEvents = events.filter((e) => !isUpcoming(e))
+export const eventBySlug = Object.fromEntries(events.map((e) => [e.slug, e]))
 
-// Genuine student testimonials supplied by Gryn Index.
-export const testimonials = [
-  {
-    name: 'Oluwabunmi Ogunnubi',
-    quote: [
-      'From my personal experience, I can confidently say that Gryn Index is a team of experts who are dedicated to helping prospective international students achieve their goals.',
-      'I felt connected to the team from the very beginning, and they celebrated my achievements, which helped me feel confident in my abilities.',
-      'Even though I connected to the team more than halfway through my application process, they supported me in ways that exceeded my expectations.',
-      'They leveraged their connections to provide expert guidance and support, which made all the difference in my application journey.',
-      'I am confident in their values and can fully recommend them to anyone looking for expert guidance and support in their international university applications.',
-    ],
-  },
-  {
-    name: 'Kelechi Ndudi Okoro',
-    place: 'Northampton, United Kingdom',
-    quote: [
-      'My cousin sang praises of Gryn Index as the best study abroad agency; I decided to try it. Before this, I had fallen into the wrong hands of Twitter travel experts and had horrible experiences with amateurs.',
-      'But Gryn Index took my hand through the entire process, from application to travel plans. Special shout out to Ms. Cynthia; she’s excellent!',
-    ],
-  },
-]
+// Genuine, approved student testimonials (content/testimonials).
+export { testimonials }
 
 export const testimonialsSection = {
   label: 'Student experiences',
@@ -304,36 +288,22 @@ export const engagement = {
 
 export const insights = {
   label: 'Gryn Index Insights',
-  title: 'Understanding an Evolving Education Landscape.',
+  title: 'Understanding Education. Informing Decisions.',
+  lines: ['Understanding Education.', 'Informing Decisions.'],
   body: [
-    'International education continues to evolve in response to changing student aspirations, economic conditions, institutional priorities and government policies.',
-    'Gryn Index Insights provides relevant information, practical guidance and perspectives to help students and education institutions better understand this changing landscape.',
+    'International education continues to evolve. Through Gryn Index Insights, we share perspectives on student mobility, education markets, recruitment practices, institutional engagement and developments influencing international education decisions.',
+    'Our objective is to contribute meaningful information that supports students, education professionals and institutional decision-makers.',
   ],
   categories: [
-    { id: 'student-mobility', title: 'Student Mobility', group: 'education' },
-    { id: 'career-planning', title: 'Education and Career Planning', group: 'students' },
-    { id: 'scholarships', title: 'Scholarships and Affordability', group: 'students' },
-    { id: 'policy-updates', title: 'Destination and Policy Updates', group: 'destinations' },
-    { id: 'african-markets', title: 'African Education Markets', group: 'institutions' },
-    { id: 'recruitment-quality', title: 'Recruitment Quality and Institutional Engagement', group: 'institutions' },
-  ],
-  // Planned articles. They are listed as "In preparation" until written and approved.
-  articles: [
-    { title: 'Beyond Admission: What Students Should Consider Before Studying Abroad', category: 'career-planning' },
-    { title: 'Choosing a Study Destination That Matches Your Financial Reality', category: 'scholarships' },
-    { title: 'Why Student Profiling Matters in International Education Recruitment', category: 'recruitment-quality' },
-    { title: 'Understanding the Changing Aspirations of African International Students', category: 'student-mobility' },
-    { title: 'Building Sustainable University Recruitment Strategies in West Africa', category: 'african-markets' },
-    { title: 'From Application Volume to Recruitment Quality: Rethinking International Student Recruitment', category: 'recruitment-quality' },
+    { id: 'market-intelligence', title: 'Education Market Intelligence' },
+    { id: 'mobility', title: 'Student Recruitment and Mobility' },
+    { id: 'institutional-engagement', title: 'Institutional Engagement' },
+    { id: 'recruitment-quality', title: 'Recruitment Quality' },
+    { id: 'destination-updates', title: 'Destination Updates' },
+    { id: 'news', title: 'Gryn Index News' },
   ],
 }
-// Navigation groups for the Insights menu.
-export const insightGroups = [
-  { id: 'education', title: 'Education Insights' },
-  { id: 'destinations', title: 'Destination Updates' },
-  { id: 'students', title: 'Student Resources' },
-  { id: 'institutions', title: 'Institutional Insights' },
-]
+export const categoryTitle = Object.fromEntries(insights.categories.map((c) => [c.id, c.title]))
 
 export const closing = {
   title: 'The Next Opportunity Begins With a Conversation.',
@@ -366,7 +336,7 @@ export const aboutContent = {
 
 // Regional offices. Only verified details are shown; the rest arrive with the client's confirmation.
 export const offices = [
-  { country: 'Nigeria', city: 'Ikeja, Lagos', address: '13 Ogunlowo Street, off Ajao Road, Ikeja, Lagos', note: 'Visits by appointment.',
+  { country: 'Nigeria', kind: 'Physical office', city: 'Ikeja, Lagos', address: '13 Ogunlowo Street, off Ajao Road, Ikeja, Lagos', note: 'Visits by appointment.',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=13+Ogunlowo+Street+off+Ajao+Road+Ikeja+Lagos+Nigeria' },
   { country: 'Ghana', city: 'Ghana office' },
   { country: 'Australia', city: 'Australia office' },
@@ -395,6 +365,9 @@ export const footerText = 'Gryn Index is an international education recruitment 
 // The footer disclaimer and the Admission and Visa Disclaimer page share one text.
 export { generalDisclaimer as disclaimer } from './legal'
 
+// Portal links stay hidden until management adds their address to content/settings/portals.json.
+export const portalLinks = portals.filter((p) => /^https:\/\//.test(p.url)).map((p) => ({ label: p.label, href: p.url }))
+
 // Main navigation (desktop dropdowns, mobile drawer and footer columns share it).
 export const navGroups = [
   { label: 'For Students', href: '/students',
@@ -402,33 +375,44 @@ export const navGroups = [
     links: [
     { label: 'Study Destinations', href: '/destinations' },
     { label: 'Education Counselling', href: '/students#education-counselling' },
-    { label: 'Admissions Support', href: '/students#admissions-support' },
+    { label: 'The Gryn Index Approach', href: '/students#process' },
+    { label: 'Application Support', href: '/students#admissions-support' },
     { label: 'Scholarships and Financial Planning', href: '/students#scholarships' },
-    { label: 'Student Visa Support', href: '/students#visa-support' },
-    { label: 'Accommodation and Pre-Departure', href: '/students#accommodation' },
+    { label: 'Student Readiness Assessment', href: '/readiness-assessment' },
+    { label: 'Education Budget Planner', href: '/budget-planner' },
+    { label: 'Pre-Departure Support', href: '/students#accommodation' },
+    { label: 'Accommodation', href: '/accommodation' },
+    { label: 'Student Resources', href: '/student-resources' },
   ] },
   { label: 'For Institutions', href: '/institutions', links: [
-    { label: 'International Student Recruitment', href: '/institutions/student-recruitment' },
-    { label: 'In-Country Representation', href: '/institutions/in-country-representation' },
-    { label: 'Recruitment Quality Assurance', href: '/institutions/recruitment-quality' },
-    { label: 'Education Marketing and Events', href: '/institutions/education-marketing' },
-    { label: 'Market Intelligence and Advisory', href: '/institutions/market-intelligence' },
-    { label: 'Partner With Us', href: '/partner-with-us' },
+    ...institutionServices.map((x) => ({ label: x.title, href: `/institutions/${x.slug}` })),
+    { label: 'Institutional Case Studies', href: '/case-studies' },
+    { label: 'Partner with Gryn Index', href: '/partner-with-us' },
   ] },
   { label: 'About Us', href: '/about', links: [
     { label: 'Who We Are', href: '/about#who-we-are' },
     { label: 'Our Vision and Mission', href: '/about#vision-mission' },
     { label: 'Our Leadership', href: '/about#leadership' },
-    { label: 'Our Regional Presence', href: '/about#regional-presence' },
+    { label: 'Our Offices', href: '/about#regional-presence' },
+    { label: 'Our Standards', href: '/compliance' },
+    { label: 'Careers', href: '/careers' },
   ] },
-  { label: 'Insights & Resources', href: '/insights', links: insightGroups.map((g) => ({ label: g.title, href: `/insights?topic=${g.id}` })) },
+  { label: 'Insights & Resources', href: '/insights', links: [
+    ...insights.categories.slice(0, 5).map((c) => ({ label: c.title, href: `/insights?topic=${c.id}` })),
+    { label: 'Downloadable Resources', href: '/resources' },
+    { label: 'Gryn Index News', href: '/insights?topic=news' },
+  ] },
   { label: 'Events', href: '/events', links: [
     { label: 'Upcoming Events', href: '/events#upcoming' },
     { label: 'Past Events', href: '/events#past' },
+    { label: 'Event Registration', href: '/events#registration' },
   ] },
-  { label: 'Contact Us', href: '/contact', links: [
+  { label: 'Contact Us', href: '/contact',
+    ...(portalLinks.length ? { extra: { title: 'Portal access', links: portalLinks } } : {}),
+    links: [
     { label: 'Student Enquiries', href: '/contact#student-enquiry' },
     { label: 'Institutional Enquiries', href: '/partner-with-us' },
+    { label: 'General Enquiries', href: '/contact#general-enquiry' },
     { label: 'Our Offices', href: '/contact#offices' },
   ] },
 ]

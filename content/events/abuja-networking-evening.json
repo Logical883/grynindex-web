@@ -1,0 +1,28 @@
+{
+  "status": "published",
+  "order": 3,
+  "title": "Alumni and Stakeholder Evening",
+  "type": "Networking evening",
+  "city": "Abuja, Nigeria",
+  "start": "",
+  "end": "",
+  "online": false,
+  "text": "An evening bringing together alumni, parents, education stakeholders and institutional representatives for conversations about international education.",
+  "organisations": [],
+  "cover": "/images/photos/abuja-audience.webp",
+  "gallery": [
+    "/images/photos/abuja-evening/01.webp",
+    "/images/photos/abuja-evening/02.webp",
+    "/images/photos/abuja-evening/03.webp",
+    "/images/photos/abuja-evening/04.webp",
+    "/images/photos/abuja-evening/05.webp",
+    "/images/photos/abuja-evening/06.webp",
+    "/images/photos/abuja-evening/07.webp",
+    "/images/photos/abuja-evening/08.webp"
+  ],
+  "registration": {
+    "state": "none",
+    "capacity": null,
+    "note": ""
+  }
+}

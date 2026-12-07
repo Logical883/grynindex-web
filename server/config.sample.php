@@ -10,8 +10,10 @@ return [
         'https://www.grynindexedu.com',
     ],
 
-    // Who receives each type of enquiry. Several addresses are allowed; both forms
-    // currently go to the no-reply mailbox (check it in cPanel > Email Accounts > Check Email).
+    // Who receives each type of submission. Several addresses are allowed. Optional extra keys:
+    // general, agent, readiness, budget, event. Without its own entry, 'agent' goes to the
+    // institution address and the others go to the student address. Everything currently goes
+    // to the no-reply mailbox (check it in cPanel > Email Accounts > Check Email).
     'recipients' => [
         'student'     => ['no-reply@grynindexedu.com'],
         'institution' => ['no-reply@grynindexedu.com'],
@@ -28,6 +30,17 @@ return [
     // Each enquiry is also appended here as one JSON line, as a backup copy.
     // Keep it OUTSIDE public_html so it can never be downloaded.
     'log_file' => __DIR__ . '/../../enquiries/enquiries.jsonl',
+
+    // Backup copies older than this are deleted by crm-retry.php. 0 keeps them until a
+    // retention period has been agreed.
+    'retention_days' => 0,
+
+    // CRM (optional). Leave 'url' empty until the CRM developer supplies the HTTPS address
+    // and access token. See docs/crm-integration.md.
+    'crm' => [
+        'url'   => '',
+        'token' => '', // type it on the server only
+    ],
 
     // Basic abuse limits per visitor IP address.
     'rate_limit' => ['max' => 5, 'per_seconds' => 600],

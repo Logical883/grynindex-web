@@ -35,7 +35,7 @@ function Panel({ group, close }) {
             <p className="mega-sub mega-extra-title">{group.extra.title}</p>
             <div className="mega-chips">
               {group.extra.links.map((l) => (
-                <a key={l.href} href={l.href} className="mega-dest" onClick={close}><span className="code-chip">{l.code}</span>{l.label}</a>
+                <a key={l.href} href={l.href} className="mega-dest" onClick={close}>{l.code && <span className="code-chip">{l.code}</span>}{l.label}</a>
               ))}
             </div>
           </>

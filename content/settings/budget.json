@@ -1,0 +1,91 @@
+{
+  "destinations": [
+    {
+      "name": "United Kingdom",
+      "currency": "GBP",
+      "living": [
+        {
+          "amount": 10827,
+          "label": "Outside London: £1,203 a month for 9 months",
+          "source": "GOV.UK, Student visa: money you need",
+          "url": "https://www.gov.uk/student-visa/money",
+          "reviewed": "7 December 2026"
+        },
+        {
+          "amount": 14130,
+          "label": "London: £1,570 a month for 9 months",
+          "source": "GOV.UK, Student visa: money you need",
+          "url": "https://www.gov.uk/student-visa/money",
+          "reviewed": "7 December 2026"
+        }
+      ]
+    },
+    {
+      "name": "Canada",
+      "currency": "CAD",
+      "living": [
+        {
+          "amount": 23448,
+          "label": "One student, outside Quebec, for one year",
+          "source": "Immigration, Refugees and Citizenship Canada",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+          "reviewed": "27 November 2026"
+        }
+      ]
+    },
+    {
+      "name": "Australia",
+      "currency": "AUD",
+      "living": [
+        {
+          "amount": 29710,
+          "label": "One student for one year",
+          "source": "Australian Department of Home Affairs",
+          "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+          "reviewed": "27 November 2026"
+        }
+      ]
+    },
+    {
+      "name": "Ireland",
+      "currency": "EUR",
+      "living": [
+        {
+          "amount": 10000,
+          "label": "One student for a one-year programme",
+          "source": "Immigration Service Delivery, Ireland",
+          "url": "https://www.irishimmigration.ie/reminder-on-student-finance-requirements-from-30-june-2025/",
+          "reviewed": "27 November 2026"
+        }
+      ]
+    },
+    {
+      "name": "New Zealand",
+      "currency": "NZD",
+      "living": [
+        {
+          "amount": 20000,
+          "label": "One tertiary student for one year",
+          "source": "Immigration New Zealand",
+          "url": "https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/student-fund-requirements/",
+          "reviewed": "7 December 2026"
+        }
+      ]
+    },
+    {
+      "name": "United States",
+      "currency": "USD",
+      "living": []
+    },
+    {
+      "name": "Europe",
+      "currency": "EUR",
+      "living": []
+    },
+    {
+      "name": "China",
+      "currency": "CNY",
+      "living": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "draft",
+  "title": "Engagement title",
+  "institution": "",
+  "period": "",
+  "coverage": "",
+  "summary": "",
+  "image": "",
+  "objectives": [],
+  "scope": "Markdown text.",
+  "activities": [],
+  "outcomes": [],
+  "photos": [],
+  "documents": [
+    {
+      "title": "",
+      "url": "/downloads/file.pdf"
+    }
+  ]
+}

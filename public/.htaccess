@@ -20,16 +20,24 @@ DirectoryIndex index.html
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Site pages (keep in step with src/App.jsx and vercel.json).
-  RewriteRule ^(students|institutions|contact|partner-with-us|about|accommodation|destinations|events|insights|compliance)/?$ /index.html [L]
-  RewriteRule ^(institutions|destinations|events)/[a-z0-9-]+/?$ /index.html [L]
-  RewriteRule ^(privacy-policy|terms-and-conditions|cookie-policy|refund-and-cancellation-policy|complaints-procedure|admission-and-visa-disclaimer|data-protection-notice|student-safeguarding-policy)/?$ /index.html [L]
+  # Addresses from the previous WordPress website.
+  RewriteRule ^about-us/?$ https://%{HTTP_HOST}/about [R=301,L]
+  RewriteRule ^our-services/?$ https://%{HTTP_HOST}/students [R=301,L]
+  RewriteRule ^event/?$ https://%{HTTP_HOST}/events [R=301,L]
+  RewriteRule ^blog/?$ https://%{HTTP_HOST}/insights [R=301,L]
+  RewriteRule ^(uk|usa|canada|ireland|europe|australia|new-zealand)/?$ https://%{HTTP_HOST}/destinations/$1 [R=301,L]
+  RewriteRule ^canada-2/?$ https://%{HTTP_HOST}/destinations/canada [R=301,L]
+  RewriteRule ^the-new-zealand/?$ https://%{HTTP_HOST}/destinations/new-zealand [R=301,L]
+
+  # Site pages: the build writes one file per page into _pages (scripts/pages-plugin.js).
+  RewriteCond %{DOCUMENT_ROOT}/_pages/$1.html -f
+  RewriteRule ^([a-z0-9/-]+?)/?$ /_pages/$1.html [L]
 </IfModule>
 
 ErrorDocument 404 /404.html
 
 # Never serve the enquiry settings, sample files or the deploy tool's file list.
-<FilesMatch "^(config\.php|config\.sample\.php|.*\.jsonl|\.ftp-deploy-sync-state\.json)$">
+<FilesMatch "^(config\.php|config\.sample\.php|lib\.php|crm-retry\.php|.*\.jsonl|\.ftp-deploy-sync-state\.json)$">
   Require all denied
 </FilesMatch>
 
@@ -44,7 +52,11 @@ ErrorDocument 404 /404.html
   ExpiresByType image/svg+xml "access plus 1 month"
 </IfModule>
 <IfModule mod_headers.c>
-  <FilesMatch "^index\.html$">
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=15552000"
+  <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>

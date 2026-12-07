@@ -1,0 +1,25 @@
+{
+  "status": "draft",
+  "title": "Article title",
+  "author": "",
+  "date": "2027-01-15",
+  "updated": "",
+  "category": "market-intelligence | mobility | institutional-engagement | recruitment-quality | destination-updates | news",
+  "image": "",
+  "summary": "One or two sentences for the card and search results.",
+  "body": "Markdown text.\n\n## A heading\n\nA paragraph with a [link](https://example.com).",
+  "references": [
+    {
+      "title": "",
+      "url": "https://"
+    }
+  ],
+  "related": [
+    "another-article-file-name"
+  ],
+  "downloads": [
+    "a-resource-file-name"
+  ],
+  "seoTitle": "",
+  "seoDescription": ""
+}

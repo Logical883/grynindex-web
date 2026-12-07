@@ -5,6 +5,7 @@
 //   phone numbers and non-company addresses wait for management approval of contact details.
 import { img } from './data'
 
+// Optional per person, once management approves them: bio: '...', responsibilities: '...'.
 export const about = {
   team: [
     { name: 'Onyilimba Chibuzor', role: 'Co-Founder and COO', photo: 'Mr.-Chibuzor1.jpg', emails: ['Chibuzor@grynindexedu.com'] },

@@ -1,15 +1,16 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
-import { useScroll } from 'motion/react'
+import { MotionConfig, useScroll } from 'motion/react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import { ProgrammeFinder } from './components/FeaturedProgrammes'
 import {
-  Intro, Stats, Pathways, StudentServices, Process, Destinations, Why, Events, Testimonials, Engagement, Insights, CTA,
+  Intro, Stats, Pathways, StudentServices, InstitutionalServices, Process, Destinations, Why, Events, Testimonials, Engagement, Insights, CTA,
 } from './components/Sections'
 import Footer from './components/Footer'
-import NotReady from './components/NotReady'
-import { pendingPaths } from './legal'
+import LegalPage from './components/LegalPage'
+import ConsentBanner from './components/ConsentBanner'
+import { legalPaths } from './legal'
 import NotFound from './components/NotFound'
 import StudentsPage from './pages/StudentsPage'
 import InstitutionsPage, { InstitutionServicePage } from './pages/InstitutionsPage'
@@ -17,13 +18,22 @@ import ContactPage from './pages/ContactPage'
 import AboutPage from './pages/AboutPage'
 import AccommodationPage from './pages/AccommodationPage'
 import DestinationPage from './pages/DestinationPage'
-import { EventsPage, EventPage, InsightsPage, CompliancePage, DestinationsIndex } from './pages/InfoPages'
+import BudgetPlannerPage from './pages/BudgetPlannerPage'
+import ReadinessPage from './pages/ReadinessPage'
+import ComparePage from './pages/ComparePage'
+import { EventsPage, EventPage, CompliancePage, DestinationsIndex } from './pages/InfoPages'
+import {
+  InsightsPage, ArticlePage, CaseStudiesPage, CaseStudyPage, ResourcesPage, StudentResourcesPage, CareersPage,
+} from './pages/LibraryPages'
 import { destinationBySlug } from './destinationsData'
-import { institutionBySlug, pastEvents } from './content'
+import { articles, caseStudies } from 'virtual:content'
+import { institutionBySlug, eventBySlug } from './content'
 import { Cursor, ScrollProgress } from './components/fx'
 import { path } from './data'
 import { setLenis, scrollToId } from './scroll'
 import { applySeo } from './seo'
+import { rememberSource } from './enquiry'
+import { startAnalytics } from './analytics'
 
 function Home() {
   return (
@@ -33,6 +43,7 @@ function Home() {
       <Pathways />
       <Stats />
       <StudentServices />
+      <InstitutionalServices />
       <Process />
       <Destinations />
       <ProgrammeFinder
@@ -50,7 +61,7 @@ function Home() {
   )
 }
 
-// Built pages. Policy pages awaiting approval show a placeholder; any other address is a 404.
+// Every page here also needs an entry in seo.js, which the build uses to create its file.
 const pages = {
   '/': Home,
   '/students': StudentsPage,
@@ -63,17 +74,27 @@ const pages = {
   '/events': EventsPage,
   '/insights': InsightsPage,
   '/compliance': CompliancePage,
+  '/budget-planner': BudgetPlannerPage,
+  '/readiness-assessment': ReadinessPage,
+  '/compare-destinations': ComparePage,
+  '/student-resources': StudentResourcesPage,
+  '/resources': ResourcesPage,
+  '/case-studies': CaseStudiesPage,
+  '/careers': CareersPage,
 }
 
 function route() {
   const [, first, second] = path.split('/')
   if (second && first === 'destinations' && destinationBySlug[second]) return <DestinationPage destination={destinationBySlug[second]} />
-  if (second && first === 'institutions' && institutionBySlug[second]?.seo) return <InstitutionServicePage service={institutionBySlug[second]} />
-  const event = first === 'events' && pastEvents.find((e) => e.slug === second)
-  if (event) return <EventPage event={event} />
+  if (second && first === 'institutions' && institutionBySlug[second]) return <InstitutionServicePage service={institutionBySlug[second]} />
+  if (second && first === 'events' && eventBySlug[second]) return <EventPage event={eventBySlug[second]} />
+  const article = first === 'insights' && articles.find((a) => a.slug === second)
+  if (article) return <ArticlePage article={article} />
+  const study = first === 'case-studies' && caseStudies.find((c) => c.slug === second)
+  if (study) return <CaseStudyPage study={study} />
   const Page = pages[path]
   if (Page) return <Page />
-  if (pendingPaths.includes(path)) return <NotReady path={path} />
+  if (legalPaths.includes(path)) return <LegalPage path={path} />
   return <NotFound />
 }
 
@@ -82,6 +103,8 @@ export default function App() {
 
   useEffect(() => {
     applySeo(path)
+    rememberSource()
+    startAnalytics()
     let lenis = null
     let id
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -113,12 +136,14 @@ export default function App() {
   }, [])
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <a href="#main" className="skip-link">Skip to content</a>
       <ScrollProgress progress={scrollYProgress} />
       <Cursor />
       <Nav />
-      <main>{route()}</main>
+      <main id="main" tabIndex={-1}>{route()}</main>
       <Footer />
-    </>
+      <ConsentBanner />
+    </MotionConfig>
   )
 }

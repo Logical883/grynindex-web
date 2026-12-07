@@ -1,0 +1,28 @@
+{
+  "status": "published",
+  "order": 2,
+  "title": "Student Information Session",
+  "type": "Information session",
+  "city": "Abuja, Nigeria",
+  "start": "",
+  "end": "",
+  "online": false,
+  "text": "A presentation and question-and-answer session where students explored programmes, campus life and the steps involved in applying.",
+  "organisations": [],
+  "cover": "/images/photos/abuja-speaker.webp",
+  "gallery": [
+    "/images/photos/abuja/01.webp",
+    "/images/photos/abuja/02.webp",
+    "/images/photos/abuja/03.webp",
+    "/images/photos/abuja/04.webp",
+    "/images/photos/abuja/05.webp",
+    "/images/photos/abuja/06.webp",
+    "/images/photos/abuja/07.webp",
+    "/images/photos/abuja/08.webp"
+  ],
+  "registration": {
+    "state": "none",
+    "capacity": null,
+    "note": ""
+  }
+}

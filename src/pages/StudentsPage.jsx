@@ -4,7 +4,7 @@ import { ArrowRight, Check, Handshake, Info, Sparkles } from 'lucide-react'
 import { studentServices, photo } from '../content'
 import { serviceDetails, badges } from '../servicesData'
 import { Reveal, SplitText, Magnetic } from '../components/fx'
-import { CTA, Process, DestinationCards, Eyebrow } from '../components/Sections'
+import { CTA, Process, DestinationCards, Eyebrow, StudentTools } from '../components/Sections'
 import PageHero from '../components/PageHero'
 import { scrollToId } from '../scroll'
 
@@ -176,6 +176,7 @@ export default function StudentsPage() {
         </div>
         <DestinationCards />
       </section>
+      <StudentTools />
       <Process />
       <CTA />
     </>

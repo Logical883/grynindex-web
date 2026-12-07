@@ -1,0 +1,10 @@
+{
+  "status": "draft",
+  "title": "Job title",
+  "location": "",
+  "employment": "Full-time | Part-time | Internship | Contract",
+  "closes": "2027-01-31",
+  "description": "Markdown text.",
+  "requirements": [],
+  "apply": "How to apply."
+}

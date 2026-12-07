@@ -1,0 +1,28 @@
+{
+  "status": "published",
+  "order": 4,
+  "title": "Education Fair at Covenant University",
+  "type": "Education fair",
+  "city": "Ota, Nigeria",
+  "start": "",
+  "end": "",
+  "online": false,
+  "text": "Gryn Index counsellors met students at an on-campus education fair, answering questions about postgraduate study abroad and course options.",
+  "organisations": [],
+  "cover": "/images/photos/fair-booth.webp",
+  "gallery": [
+    "/images/photos/covenant/01.webp",
+    "/images/photos/covenant/02.webp",
+    "/images/photos/covenant/03.webp",
+    "/images/photos/covenant/04.webp",
+    "/images/photos/covenant/05.webp",
+    "/images/photos/covenant/06.webp",
+    "/images/photos/covenant/07.webp",
+    "/images/photos/covenant/08.webp"
+  ],
+  "registration": {
+    "state": "none",
+    "capacity": null,
+    "note": ""
+  }
+}

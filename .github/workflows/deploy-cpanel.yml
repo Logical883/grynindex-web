@@ -45,7 +45,7 @@ jobs:
       - name: Add the enquiry endpoint
         run: |
           mkdir -p dist/api
-          cp server/enquiry.php server/config.sample.php dist/api/
+          cp server/enquiry.php server/lib.php server/crm-retry.php server/config.sample.php dist/api/
 
       - name: Upload to cPanel
         uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5

@@ -1,0 +1,20 @@
+{
+  "status": "draft",
+  "order": 1,
+  "title": "Event title",
+  "type": "Education fair | Webinar | Institutional information session | School engagement | Student workshop",
+  "city": "Lagos, Nigeria",
+  "venue": "",
+  "start": "2027-01-30T10:00:00+01:00",
+  "end": "2027-01-30T15:00:00+01:00",
+  "online": false,
+  "text": "Short description.",
+  "organisations": [],
+  "cover": "/images/photos/lagos-room.webp",
+  "gallery": [],
+  "registration": {
+    "state": "open | closed | full | none",
+    "capacity": null,
+    "note": ""
+  }
+}

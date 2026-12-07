@@ -1,0 +1,28 @@
+{
+  "status": "published",
+  "order": 1,
+  "title": "Student Information Session",
+  "type": "Information session",
+  "city": "Lagos, Nigeria",
+  "start": "",
+  "end": "",
+  "online": false,
+  "text": "Prospective students and families met university representatives and Gryn Index counsellors to learn about study options, entry requirements and the application process.",
+  "organisations": [],
+  "cover": "/images/photos/lagos-room.webp",
+  "gallery": [
+    "/images/photos/lagos/01.webp",
+    "/images/photos/lagos/02.webp",
+    "/images/photos/lagos/03.webp",
+    "/images/photos/lagos/04.webp",
+    "/images/photos/lagos/05.webp",
+    "/images/photos/lagos/06.webp",
+    "/images/photos/lagos/07.webp",
+    "/images/photos/lagos/08.webp"
+  ],
+  "registration": {
+    "state": "none",
+    "capacity": null,
+    "note": ""
+  }
+}

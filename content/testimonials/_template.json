@@ -1,0 +1,12 @@
+{
+  "status": "draft",
+  "order": 1,
+  "name": "Student name or approved display name",
+  "destination": "",
+  "programme": "",
+  "photo": "",
+  "video": "",
+  "quote": [
+    "One paragraph per line."
+  ]
+}

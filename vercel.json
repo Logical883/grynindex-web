@@ -84,6 +84,42 @@
     {
       "source": "/student-safeguarding-policy",
       "destination": "/index.html"
+    },
+    {
+      "source": "/budget-planner",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/readiness-assessment",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/compare-destinations",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/student-resources",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/resources",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/case-studies/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/insights/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/careers",
+      "destination": "/index.html"
     }
   ]
 }

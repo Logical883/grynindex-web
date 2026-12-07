@@ -4,8 +4,12 @@ import { ArrowRight, ArrowUpRight, CalendarDays, Info, MapPin, Quote } from 'luc
 import { img } from '../data'
 import {
   intro, pathways, studentServices, approach, destinationsSection, why, eventsSection, pastEvents,
-  testimonials, testimonialsSection, engagement, insights, closing, PRESENCE, stats,
+  testimonials, testimonialsSection, engagement, insights, closing, PRESENCE, stats, institutionServices, institutionPage,
+  upcomingEvents, categoryTitle,
 } from '../content'
+import { articles } from 'virtual:content'
+import { studentTools } from '../studentTools'
+import { longDate, eventWhen } from '../dates'
 import { Reveal, SplitText, Magnetic, Tilt, Counter } from './fx'
 
 const ease = [0.22, 1, 0.36, 1]
@@ -113,6 +117,72 @@ export function StudentServices() {
   )
 }
 
+/* ---------- Institutional services (home, landing page and "related services") ---------- */
+export function ServiceCards({ exclude }) {
+  return (
+    <div className="inst-grid">
+      {institutionServices.filter((s) => s.slug !== exclude).map(({ slug, icon: Icon, title, short }, i) => (
+        <Reveal key={slug} delay={(i % 3) * 0.07}>
+          <a href={`/institutions/${slug}`} className="ss-card">
+            <span className="tile-icon"><Icon size={20} strokeWidth={1.75} /></span>
+            <h3>{title}</h3>
+            <p>{short}</p>
+            <span className="service-link">Learn more <ArrowUpRight size={16} /></span>
+          </a>
+        </Reveal>
+      ))}
+    </div>
+  )
+}
+
+export function InstitutionalServices() {
+  return (
+    <section id="institutional-services" className="section home-inst">
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <Eyebrow>{institutionPage.title}</Eyebrow>
+            <SplitText className="display" text={institutionPage.lines.join(' ')} />
+          </div>
+          <Reveal as="p" className="lede" delay={0.1}>{institutionPage.intro[1]}</Reveal>
+        </div>
+        <ServiceCards />
+        <Reveal className="section-foot">
+          <a href="/institutions" className="link-arrow">All institutional services <ArrowRight size={15} /></a>
+          <Magnetic><a href="/partner-with-us" className="btn btn-dark">{institutionPage.cta} <ArrowRight size={16} /></a></Magnetic>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Free planning tools for students ---------- */
+export function StudentTools() {
+  return (
+    <section id="tools" className="section container">
+      <div className="section-head">
+        <div>
+          <Eyebrow>Planning tools</Eyebrow>
+          <SplitText className="display" text="Prepare, budget and compare" />
+        </div>
+        <Reveal as="p" className="lede" delay={0.1}>Free to use, with no registration. Share your results with a counsellor only if you want to.</Reveal>
+      </div>
+      <div className="inst-grid">
+        {studentTools.map(({ icon: Icon, title, text, href, cta }, i) => (
+          <Reveal key={href} delay={i * 0.07}>
+            <a href={href} className="ss-card">
+              <span className="tile-icon"><Icon size={20} strokeWidth={1.75} /></span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <span className="service-link">{cta} <ArrowUpRight size={16} /></span>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 /* ---------- The Gryn Index approach: sticky heading + scroll-filled timeline ---------- */
 export function Process() {
   const ref = useRef(null)
@@ -131,7 +201,7 @@ export function Process() {
         <div className="process-sticky">
           <Eyebrow light>{approach.label}</Eyebrow>
           <SplitText className="display light" text={approach.title} />
-          <p className="lede light">{approach.intro}</p>
+          {approach.intro.map((t) => <p key={t} className="lede light">{t}</p>)}
           <p className="process-closing">{approach.closing}</p>
         </div>
 
@@ -230,7 +300,8 @@ export function EventCard({ e }) {
         <div className="event-card-media"><img src={e.cover} alt="" loading="lazy" /><span className="pill-soft on-photo">{e.type}</span></div>
         <div className="event-card-body">
           <h3>{e.title}</h3>
-          <p><MapPin size={14} /> {e.city}</p>
+          <p><MapPin size={14} /> {e.online ? 'Online' : e.city}</p>
+          {e.start && <p><CalendarDays size={14} /> {eventWhen(e)}</p>}
         </div>
       </a>
     </Tilt>
@@ -256,7 +327,7 @@ export function Events() {
           </div>
         </div>
         <div className="event-grid">
-          {pastEvents.map((e, i) => <Reveal key={e.slug} delay={i * 0.07}><EventCard e={e} /></Reveal>)}
+          {[...upcomingEvents, ...pastEvents].slice(0, 4).map((e, i) => <Reveal key={e.slug} delay={i * 0.07}><EventCard e={e} /></Reveal>)}
         </div>
       </div>
 
@@ -289,14 +360,16 @@ export function Testimonials() {
         {testimonials.map((t, i) => (
           <Reveal key={t.name} delay={i * 0.1} className="t-card-v2">
             <Quote className="t-quote-mark" size={40} strokeWidth={1} />
+            {t.video && <video className="t-video" src={t.video} controls preload="none" />}
             <blockquote>{t.quote.map((p) => <p key={p}>{p}</p>)}</blockquote>
             <div className="t-person">
-              <span className="t-avatar">{t.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
-              <span><strong>{t.name}</strong>{t.place && <small>{t.place}</small>}</span>
+              {t.photo ? <img className="t-avatar" src={t.photo} alt="" loading="lazy" /> : <span className="t-avatar">{t.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>}
+              <span><strong>{t.name}</strong>{(t.programme || t.destination) && <small>{[t.programme, t.destination].filter(Boolean).join(', ')}</small>}</span>
             </div>
           </Reveal>
         ))}
       </div>
+      <p className="pg-disclaimer">These are individual experiences. They do not guarantee the same outcome for other students.</p>
     </section>
   )
 }
@@ -328,18 +401,19 @@ export function Engagement() {
 }
 
 /* ---------- Insights ---------- */
-const catTitle = Object.fromEntries(insights.categories.map((c) => [c.id, c.title]))
-
 export function InsightCard({ a }) {
   return (
-    <article className="insight-card">
-      <span className="pill-soft">{catTitle[a.category]}</span>
+    <a href={`/insights/${a.slug}`} className="insight-card">
+      {a.image && <img src={a.image} alt="" loading="lazy" />}
+      <span className="pill-soft">{categoryTitle[a.category]}</span>
       <h3>{a.title}</h3>
-      <span className="insight-status">In preparation</span>
-    </article>
+      <p>{a.summary}</p>
+      <small className="insight-by">{a.author}, {longDate(a.date)}</small>
+    </a>
   )
 }
 
+/* Latest articles on the home page; until one is published, the topics we cover. */
 export function Insights() {
   return (
     <section id="insights" className="section container">
@@ -352,11 +426,15 @@ export function Insights() {
           {insights.body.map((t, i) => <Reveal as="p" key={i} className="lede" delay={0.1 + i * 0.06}>{t}</Reveal>)}
         </div>
       </div>
-      <div className="insight-grid">
-        {insights.articles.slice(0, 3).map((a, i) => <Reveal key={a.title} delay={i * 0.08}><InsightCard a={a} /></Reveal>)}
-      </div>
+      {articles.length > 0 ? (
+        <div className="insight-grid">
+          {articles.slice(0, 3).map((a, i) => <Reveal key={a.slug} delay={i * 0.08}><InsightCard a={a} /></Reveal>)}
+        </div>
+      ) : (
+        <ul className="insight-cats">{insights.categories.map((c) => <li key={c.id}>{c.title}</li>)}</ul>
+      )}
       <Reveal className="section-foot">
-        <p>Articles are being prepared and reviewed before publication.</p>
+        <p>{articles.length ? 'Every article is reviewed before publication.' : 'Our first articles are being reviewed before publication.'}</p>
         <a href="/insights" className="link-arrow">Visit Gryn Index Insights <ArrowRight size={15} /></a>
       </Reveal>
     </section>
