@@ -167,12 +167,12 @@ export const destinationPages = [
     references: ["https://www.immigration.govt.nz/", "https://www.studywithnewzealand.govt.nz/"],
   },
   {
-    slug: "china",
-    name: "China",
-    code: "CN",
-    image: img('china-flag.svg'),
+    slug: "asia",
+    name: "Asia",
+    code: "AS",
+    image: img('asia.svg'),
     heading: "",
-    lede: "Study in China through our admission pathway partners.",
+    lede: "Study in Asia through our admission pathway partners.",
     glance: [["1", "Partner institutions"]],
     facts: [
 

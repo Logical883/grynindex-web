@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useMotionValueEvent } from 'motion/react'
 import { ArrowRight, ArrowUpRight, CalendarDays, Info, MapPin, Quote } from 'lucide-react'
-import { img } from '../data'
 import {
   intro, pathways, studentServices, approach, destinationsSection, why, eventsSection, pastEvents,
   testimonials, testimonialsSection, engagement, insights, closing, PRESENCE, stats, institutionServices, institutionPage,
@@ -9,6 +8,7 @@ import {
 } from '../content'
 import { articles } from 'virtual:content'
 import { studentTools } from '../studentTools'
+import { badges } from '../servicesData'
 import { longDate, eventWhen } from '../dates'
 import { Reveal, SplitText, Magnetic, Tilt, Counter } from './fx'
 
@@ -276,7 +276,9 @@ export function Why() {
         <Reveal as="p" className="why-closing" delay={0.1}>{why.closing}</Reveal>
         <Reveal className="accredit" delay={0.15}>
           <p>Accreditations &amp; training</p>
-          <img src={img('Certifications.jpg')} alt="ICEF Agency Status accreditation, British Council-trained education counsellors, ABCC" />
+          <ul className="accredit-logos">
+            {badges.map((b) => <li key={b.name}><img src={b.src} alt={b.name} title={b.name} loading="lazy" /></li>)}
+          </ul>
         </Reveal>
       </div>
       <div className="why-points">

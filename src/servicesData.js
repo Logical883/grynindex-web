@@ -57,6 +57,7 @@ export const serviceDetails = {
 
 export const badges = [
   { name: 'British Council-Trained Education Counsellors', src: '/images/british-council.png' },
-  { name: 'ICEF Agency Status', src: '/images/icef-badge.png' },
+  { name: 'ICEF Accredited Agency (#7019)', src: '/images/icef-accredited.png' },
+  { name: 'Ontario Public Colleges Agent Training', src: '/images/ontario-colleges-agent-training.png' },
   { name: 'ABCC', src: '/images/abcc.png' },
 ]

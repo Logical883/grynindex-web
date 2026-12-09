@@ -8,7 +8,7 @@ import sys
 raw = json.load(open(sys.argv[1], encoding='utf-8'))
 
 SHEET_TO_SLUG = {'United Kingdom': 'uk', 'USA': 'usa', 'Canada': 'canada', 'Ireland': 'ireland',
-                 'Australia': 'australia', 'New Zealand': 'new-zealand', 'China': 'china'}
+                 'Australia': 'australia', 'New Zealand': 'new-zealand', 'China': 'asia'}
 EUROPE = ['France', 'Germany', 'Greece', 'Italy', 'Malta', 'Netherlands', 'Poland', 'Spain', 'Switzerland', 'Finland']
 
 # Exact replacements (after basic cleanup) for typos, provider variants and truncated entries.

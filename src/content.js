@@ -217,8 +217,8 @@ export const destinationsSection = {
       text: 'An English-speaking European Union member state offering internationally recognised education, innovative research opportunities and a growing international student community.' },
     { code: 'NZ', name: 'New Zealand', href: '/destinations/new-zealand', image: '/images/new-zealand.webp', cta: 'Explore New Zealand',
       text: 'Internationally respected education, innovative learning environments and opportunities for academic and professional development.' },
-    { code: 'CN', name: 'China', href: '/destinations/china', image: '/images/china-flag.svg', cta: 'Explore China',
-      text: 'Study in China through our admission pathway partners.' },
+    { code: 'AS', name: 'Asia', href: '/destinations/asia', image: '/images/asia.svg', cta: 'Explore Asia',
+      text: 'Study in Asia through our admission pathway partners.' },
   ],
 }
 
@@ -227,7 +227,7 @@ export const stats = [
   { value: 900, suffix: '+', label: 'Happy students' },
   { value: 2000, suffix: '+', label: 'Offers to top universities' },
   { value: 100, suffix: '%', label: 'In-person & virtual support' },
-  { value: 10, suffix: '', label: 'Offices' },
+  { value: 4, suffix: '', label: 'Offices' },
   { value: 11, suffix: '', label: 'Destinations' },
 ]
 
@@ -338,7 +338,8 @@ export const aboutContent = {
 export const offices = [
   { country: 'Nigeria', kind: 'Physical office', city: 'Ikeja, Lagos', address: '13 Ogunlowo Street, off Ajao Road, Ikeja, Lagos', note: 'Visits by appointment.',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=13+Ogunlowo+Street+off+Ajao+Road+Ikeja+Lagos+Nigeria' },
-  { country: 'Ghana', city: 'Ghana office' },
+  { country: 'Nigeria', city: 'Ipaja, Lagos' },
+  { country: 'Ghana', city: 'Accra' },
   { country: 'Australia', city: 'Australia office' },
 ]
 

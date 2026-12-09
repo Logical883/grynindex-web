@@ -28,6 +28,7 @@ DirectoryIndex index.html
   RewriteRule ^(uk|usa|canada|ireland|europe|australia|new-zealand)/?$ https://%{HTTP_HOST}/destinations/$1 [R=301,L]
   RewriteRule ^canada-2/?$ https://%{HTTP_HOST}/destinations/canada [R=301,L]
   RewriteRule ^the-new-zealand/?$ https://%{HTTP_HOST}/destinations/new-zealand [R=301,L]
+  RewriteRule ^destinations/china/?$ https://%{HTTP_HOST}/destinations/asia [R=301,L]
 
   # Site pages: the build writes one file per page into _pages (scripts/pages-plugin.js).
   RewriteCond %{DOCUMENT_ROOT}/_pages/$1.html -f

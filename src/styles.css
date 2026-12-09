@@ -1915,3 +1915,8 @@ a.insight-card:hover { box-shadow: 0 0 0 1px rgba(124, 29, 150, 0.35); }
   .contact-form-card .form-tabs button { padding-left: 6px; padding-right: 6px; }
   .contact-form-card .form-tabs svg { display: none; }
 }
+/* Accreditation logos, one per certificate (Why Gryn Index). */
+.accredit-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.why-v2 .accredit .accredit-logos img { display: block; width: auto; max-width: 150px; height: 40px; object-fit: contain; }
+.why-v2 .accredit .accredit-logos li:nth-child(2) img { height: 64px; }
+.why-v2 .accredit .accredit-logos li:last-child img { max-width: 110px; }

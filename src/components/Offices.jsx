@@ -8,7 +8,7 @@ export default function Offices() {
   return (
     <div className="office-grid">
       {offices.map((o, i) => (
-        <Reveal key={o.country} delay={i * 0.08} className="office-card">
+        <Reveal key={o.city} delay={i * 0.08} className="office-card">
           <span className="fact-icon"><MapPin size={20} strokeWidth={1.75} /></span>
           <p className="contact-label">{[o.country, o.kind].filter(Boolean).join(' · ')}</p>
           <h3>{o.city}</h3>
